@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open-Source Tool Catalog (Table View) — 281 Projects</title>
+  <meta name="description" content="Sortable and searchable table catalog of 281 scored open-source projects across AI, media, documents, data &amp; maps, computational chemistry, publishing, and security." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-elev: #111827;
+      --bg-card: #131c2e;
+      --bg-row-alt: rgba(255, 255, 255, 0.018);
+      --bg-hover: #1a263e;
+      --border: #23304a;
+      --border-strong: #334569;
+      --text: #e6edf7;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.35);
+      --green: #34d399;
+      --green-bg: rgba(52, 211, 153, 0.14);
+      --blue: #60a5fa;
+      --blue-bg: rgba(96, 165, 250, 0.14);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.14);
+      --slate: #94a3b8;
+      --slate-bg: rgba(148, 163, 184, 0.14);
+      --mark-bg: rgba(251, 191, 36, 0.28);
+      --mark-text: #fef08a;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+      --radius: 12px;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6fa;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-row-alt: #f8fafc;
+      --bg-hover: #eef6ff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-soft: #334155;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-border: rgba(2, 132, 199, 0.32);
+      --green: #059669;
+      --green-bg: rgba(5, 150, 105, 0.12);
+      --blue: #2563eb;
+      --blue-bg: rgba(37, 99, 235, 0.11);
+      --amber: #b45309;
+      --amber-bg: rgba(217, 119, 6, 0.12);
+      --slate: #475569;
+      --slate-bg: rgba(71, 85, 105, 0.11);
+      --mark-bg: #fef08a;
+      --mark-text: #0f172a;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    mark {
+      background: var(--mark-bg);
+      color: var(--mark-text);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-weight: 800;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.1rem;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-soft);
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+      color: #0b0f17;
+      border-color: var(--accent);
+    }
+
+    .intro { padding: 20px 0 14px; }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .intro h2 {
+      margin: 0 0 6px;
+      font-size: 1.42rem;
+      letter-spacing: -0.02em;
+    }
+    .intro-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 78ch;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+    }
+    .stat-val {
+      font-size: 1.3rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      line-height: 1.15;
+    }
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .controls {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 38px 9px 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.91rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .kbd-hint {
+      position: absolute;
+      right: 10px;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      pointer-events: none;
+    }
+    select.control-select {
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+    }
+    select.control-select:focus { border-color: var(--accent); }
+
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 11px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-soft);
+      font-size: 0.79rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .pill-count {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      opacity: 0.8;
+    }
+
+    .sub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .sub-left, .sub-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text-soft);
+      user-select: none;
+    }
+    .check-label input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+    .seg-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .seg-toggle button {
+      border: none;
+      background: var(--bg);
+      color: var(--text-muted);
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .seg-toggle button.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .result-meta {
+      color: var(--text-muted);
+      font-size: 0.83rem;
+    }
+    .result-meta strong {
+      color: var(--text);
+      font-family: var(--font-mono);
+    }
+
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+    .table-scroll {
+      overflow-x: auto;
+      max-height: 76vh;
+      overflow-y: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.87rem;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 12px 13px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+      user-select: none;
+    }
+    thead th.sortable {
+      cursor: pointer;
+      transition: color 0.15s, background 0.15s;
+    }
+    thead th.sortable:hover {
+      color: var(--text);
+      background: var(--bg-hover);
+    }
+    thead th.sort-active { color: var(--accent); }
+    .sort-arrow {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 0.7rem;
+      opacity: 0.45;
+    }
+    thead th.sort-active .sort-arrow {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    tbody td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.compact tbody td {
+      padding: 7px 11px;
+      font-size: 0.82rem;
+    }
+    tbody tr:nth-child(even) { background: var(--bg-row-alt); }
+    tbody tr:hover { background: var(--bg-hover); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .col-idx {
+      width: 44px;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .col-name {
+      min-width: 185px;
+      max-width: 240px;
+    }
+    .proj-link {
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      word-break: break-word;
+    }
+    .proj-link:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .proj-link svg {
+      width: 13px;
+      height: 13px;
+      opacity: 0.55;
+      flex-shrink: 0;
+    }
+    .host-sub {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    .col-score {
+      width: 82px;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .score-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+    }
+    .score-9 { color: var(--green); background: var(--green-bg); border-color: rgba(52, 211, 153, 0.28); }
+    .score-8 { color: var(--blue); background: var(--blue-bg); border-color: rgba(96, 165, 250, 0.28); }
+    .score-7 { color: var(--amber); background: var(--amber-bg); border-color: rgba(251, 191, 36, 0.28); }
+    .score-low { color: var(--slate); background: var(--slate-bg); border-color: rgba(148, 163, 184, 0.28); }
+
+    .col-cat {
+      min-width: 155px;
+      max-width: 210px;
+    }
+    .cat-chip {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .cat-chip:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .col-desc {
+      min-width: 260px;
+      color: var(--text-soft);
+    }
+    .col-note {
+      min-width: 230px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .col-view { white-space: nowrap; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+    .tag-review { background: var(--accent-soft); color: var(--accent); }
+    .tag-scan { background: var(--slate-bg); color: var(--text-muted); }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      margin-bottom: 40px;
+    }
+    .empty-state h3 { margin: 0 0 6px; }
+    .empty-state p { margin: 0 0 16px; color: var(--text-muted); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-elev);
+      padding: 26px 0 34px;
+      color: var(--text-muted);
+      font-size: 0.83rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+    }
+    footer h4 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 0.91rem;
+    }
+    footer p { margin: 0 0 8px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      backdrop-filter: blur(4px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 { margin: 0; font-size: 1.15rem; }
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
+    }
+    .modal-close:hover { color: var(--text); border-color: var(--border-strong); }
+    .modal ol, .modal ul { padding-left: 20px; color: var(--text-soft); }
+    .modal li { margin-bottom: 8px; }
+    .modal p { color: var(--text-soft); font-size: 0.91rem; }
+
+    @media (max-width: 960px) {
+      .intro-grid, .footer-grid { grid-template-columns: 1fr; }
+      .search-row { grid-template-columns: 1fr 1fr; }
+      .search-wrap { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .search-row { grid-template-columns: 1fr; }
+      .stat-val { font-size: 1.1rem; }
+      .table-scroll { max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo">OS</div>
+        <div>
+          <h1>Open-Source Tool Catalog</h1>
+          <p>Sortable table view · 281 projects across 8 categories</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="btnScope" type="button">Scope &amp; Methodology</button>
+        <button class="btn btn-primary" id="btnContrib" type="button">+ Contributing Guide</button>
+        <button class="btn" id="btnCsv" type="button" title="Download currently filtered table as CSV">Export CSV</button>
+        <button class="btn" id="btnTheme" type="button" aria-label="Toggle theme">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div class="intro-grid">
+        <div>
+          <h2>Score-sorted searchable open-source table</h2>
+          <p class="intro-desc">
+            Click column headers (<strong>Score</strong>, <strong>Project</strong>, <strong>Category</strong>, <strong>Perspective</strong>) to sort instantly,
+            and type in the search bar to filter and highlight matching rows live. Runs 100% locally with zero trackers or external dependencies.
+          </p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val" id="statTotal">281</div>
+            <div class="stat-lbl">Visible rows</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statReview">0</div>
+            <div class="stat-lbl">Reviewed / noted</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statAvg">0.0</div>
+            <div class="stat-lbl">Average score</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Search and filters">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="Search table: project, category, description, practical note (e.g. wasm, pdf, rdkit, mcp)..." autocomplete="off" />
+          <span class="kbd-hint">/</span>
+        </div>
+        <select id="scoreFilter" class="control-select" aria-label="Score filter">
+          <option value="all">All Scores</option>
+          <option value="9">9/10 only</option>
+          <option value="8">8/10 and above</option>
+          <option value="7">7/10 and above</option>
+          <option value="6down">6/10 and below</option>
+        </select>
+        <select id="viewFilter" class="control-select" aria-label="Perspective filter">
+          <option value="all">All Perspectives</option>
+          <option value="Review / comparison">Review / comparison</option>
+          <option value="Quick scan">Quick scan</option>
+        </select>
+        <select id="sortSelect" class="control-select" aria-label="Sort order">
+          <option value="score:desc">Score (High → Low)</option>
+          <option value="score:asc">Score (Low → High)</option>
+          <option value="name:asc">Project (A → Z)</option>
+          <option value="name:desc">Project (Z → A)</option>
+          <option value="cat:asc">Category (A → Z)</option>
+          <option value="view:asc">Perspective</option>
+        </select>
+      </div>
+
+      <div class="cat-pills" id="catPills" role="group" aria-label="Category filter"></div>
+
+      <div class="sub-bar">
+        <div class="sub-left">
+          <label class="check-label">
+            <input type="checkbox" id="onlyNotes" />
+            <span>Only projects with practical notes</span>
+          </label>
+          <button class="btn" id="btnReset" type="button" style="padding: 4px 10px; font-size: 0.78rem; display: none;">Reset Filters</button>
+        </div>
+        <div class="sub-right">
+          <span class="result-meta" id="resultMeta"></span>
+          <div class="seg-toggle" role="group" aria-label="Row density">
+            <button type="button" id="densityNormal" class="active">Comfortable</button>
+            <button type="button" id="densityCompact">Compact</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultsArea" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4>Scope &amp; Release Notes</h4>
+        <p>
+          This list covers accessible discussions from prior GitHub evaluations and alternatives actually examined.
+          Sub-links from curated directories were not added automatically, and no fabricated URLs were assigned to briefly mentioned or ambiguous references.
+        </p>
+        <p>
+          Link verification does not constitute installation, maintenance, or license verification. Star counts were intentionally omitted in this release.
+          A few relevant resources on GitLab and Hugging Face are listed with their native URLs.
+        </p>
+      </div>
+      <div>
+        <h4>Contribute</h4>
+        <p>
+          To suggest a new tool or update a moved repository, open an Issue or Pull Request on GitHub.
+          Star count alone is not a sufficient reason for inclusion; a concrete use case and at least one limitation are expected.
+        </p>
+        <button class="btn" id="btnContribFooter" type="button">Read Contributing Guide</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contributing Modal -->
+  <div class="modal-backdrop" id="modalContrib" role="dialog" aria-modal="true" aria-labelledby="modalContribTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalContribTitle">Contributing Guide</h3>
+        <button class="modal-close" data-close="modalContrib" aria-label="Close">&times;</button>
+      </div>
+      <p>To add a new tool via Issue or Pull Request, please include:</p>
+      <ol>
+        <li><strong>Official repository URL.</strong></li>
+        <li><strong>What it solves</strong> and a single concrete usage example.</li>
+        <li><strong>OS and version if you tested it.</strong> If you only reviewed the documentation, state that explicitly.</li>
+        <li><strong>One limitation:</strong> installation, hardware, external service, licensing, or data privacy.</li>
+        <li><strong>If close alternatives exist,</strong> explain when you would choose this one.</li>
+      </ol>
+      <p>
+        Star count alone is not grounds for inclusion. Disclose any affiliation with the project. If a project has moved to a new address, edit the existing entry instead of opening a new one.
+        Official documentation or a small reproducible example is far more useful than marketing copy.
+      </p>
+    </div>
+  </div>
+
+  <!-- Scope Modal -->
+  <div class="modal-backdrop" id="modalScope" role="dialog" aria-modal="true" aria-labelledby="modalScopeTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalScopeTitle">Scope &amp; Methodology</h3>
+        <button class="modal-close" data-close="modalScope" aria-label="Close">&times;</button>
+      </div>
+      <p>
+        This catalog contains <strong>281 unique entries</strong>. Each project is listed only once.
+      </p>
+      <ul>
+        <li><strong>Review / comparison:</strong> Indicates projects examined for a specific use case or compared against alternatives.</li>
+        <li><strong>Quick scan:</strong> Indicates projects whose function was noted during broader discovery.</li>
+        <li><strong>Important note:</strong> This distinction does not imply every listed project was installed and tested. The absence of a practical note simply means no extra setup or usage note was recorded.</li>
+      </ul>
+      <p>
+        The list covers accessible discussions from prior GitHub evaluations and alternatives actually considered.
+        Link checks do not replace installation, maintenance, or license verification. Star counts are intentionally not pinned in this version.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const PROJECTS = [{"id": 1, "cat": "AI & Developer Agents", "name": "CLI-Anything", "score": 9, "desc": "Agent workflow that helps generate command-line interfaces for existing applications.", "note": "Good starting point for opening a desktop tool to automation; generated commands and outputs must be tested.", "view": "Review / comparison", "url": "https://github.com/HKUDS/CLI-Anything"}, {"id": 2, "cat": "AI & Developer Agents", "name": "Agent-Reach", "score": 7, "desc": "Prepares connectors for agents across the web, RSS, and various platforms.", "note": "Discovery tool; access terms and credentials for each source must be managed separately.", "view": "Review / comparison", "url": "https://github.com/Panniantong/Agent-Reach"}, {"id": 3, "cat": "AI & Developer Agents", "name": "Codebase Memory MCP", "score": 9, "desc": "Turns code symbol, call, and dependency relationships into a queryable graph.", "note": "Useful for seeing change impact in large repos; verify dynamic relationships in the source.", "view": "Review / comparison", "url": "https://github.com/DeusData/codebase-memory-mcp"}, {"id": 4, "cat": "AI & Developer Agents", "name": "GitDiagram", "score": 8, "desc": "Summarizes a GitHub repository's structure as an interactive architecture diagram.", "note": "Speeds up the initial codebase tour; extracted relationships are not definitive dependency proof.", "view": "Review / comparison", "url": "https://github.com/ahmedkhaleel2004/gitdiagram"}, {"id": 5, "cat": "AI & Developer Agents", "name": "scientific-agent-skills", "score": 8, "desc": "Curates agent procedures for research, scientific writing, and data analysis.", "note": "Pick only the needed skill; inspect scripts and dependencies.", "view": "Review / comparison", "url": "https://github.com/K-Dense-AI/scientific-agent-skills"}, {"id": 6, "cat": "AI & Developer Agents", "name": "ai-engineering-hub", "score": 8, "desc": "Offers standalone example projects for RAG, agents, audio, and data tasks.", "note": "Learning repository; not a monolithic production platform.", "view": "Review / comparison", "url": "https://github.com/patchy631/ai-engineering-hub"}, {"id": 7, "cat": "AI & Developer Agents", "name": "skills", "score": 7, "desc": "Curates research, planning, and implementation workflows for coding agents.", "note": "Test the approach on small, measurable tasks.", "view": "Review / comparison", "url": "https://github.com/humanlayer/skills"}, {"id": 8, "cat": "AI & Developer Agents", "name": "awesome-design-md", "score": 8, "desc": "Documents interface design languages using readable DESIGN.md files.", "note": "Useful for extracting consistent design rules; not a license to copy visual identities.", "view": "Review / comparison", "url": "https://github.com/VoltAgent/awesome-design-md"}, {"id": 9, "cat": "AI & Developer Agents", "name": "founder-skill", "score": 7, "desc": "An agent skill that challenges founder and product decisions.", "note": "Helpful for positioning work; does not replace customer interviews.", "view": "Review / comparison", "url": "https://github.com/Jakeschincariol/founder-skill"}, {"id": 10, "cat": "AI & Developer Agents", "name": "replica-skill", "score": 5, "desc": "An approach to drafting an application scaffold from a UI reference.", "note": "Use only on your own or authorized designs; check license and trademark boundaries.", "view": "Review / comparison", "url": "https://github.com/Jakeschincariol/replica-skill"}, {"id": 11, "cat": "AI & Developer Agents", "name": "mimic", "score": 6, "desc": "Agent workflow for extracting visual references from web interfaces.", "note": "Useful for authorized prototypes; not a copy of source code or business logic.", "view": "Review / comparison", "url": "https://github.com/sumanrox/mimic"}, {"id": 12, "cat": "AI & Developer Agents", "name": "bla", "score": 5, "desc": "Research prototype examining the limits of LLM-based agents in code analysis.", "note": "Do not treat as a protection guarantee or production security boundary.", "view": "Review / comparison", "url": "https://github.com/qybaihe/bla"}, {"id": 13, "cat": "AI & Developer Agents", "name": "WebLLM", "score": 9, "desc": "Runs compatible language models in the browser using WebGPU.", "note": "Good for lightweight local chat; initial model download and device compatibility are key.", "view": "Review / comparison", "url": "https://github.com/mlc-ai/web-llm"}, {"id": 14, "cat": "AI & Developer Agents", "name": "qwen-code", "score": 7, "desc": "A coding agent that runs in the terminal.", "note": "Included in agent client comparisons; model access is a separate matter.", "view": "Review / comparison", "url": "https://github.com/QwenLM/qwen-code"}, {"id": 15, "cat": "AI & Developer Agents", "name": "opencode", "score": 8, "desc": "Coding agent usable via terminal and other interfaces.", "note": "Good for experimenting with different model providers; review permission and cost settings.", "view": "Review / comparison", "url": "https://github.com/anomalyco/opencode"}, {"id": 16, "cat": "AI & Developer Agents", "name": "ollama", "score": 9, "desc": "Runs language models locally and exposes a local API.", "note": "Easy for development experiments; output quality and speed depend on the model and hardware.", "view": "Review / comparison", "url": "https://github.com/ollama/ollama"}, {"id": 17, "cat": "Video, Audio & Imaging", "name": "Recordly", "score": 8, "desc": "Turns screen recordings into product demos with auto-zoom and cursor effects.", "note": "Commercial use of the official 2.0 desktop release requires Plus; published source and self-built binaries are under AGPLv3. https://recordly.dev/terms", "view": "Review / comparison", "url": "https://github.com/webadderallorg/Recordly"}, {"id": 18, "cat": "Video, Audio & Imaging", "name": "openscreen", "score": 8, "desc": "Prepares screen recordings with presentation-ready zoom and editing.", "note": "Product demo tool; test target OS support and export quality with a sample.", "view": "Review / comparison", "url": "https://github.com/getopenscreen/openscreen"}, {"id": 19, "cat": "Video, Audio & Imaging", "name": "OpenMontage", "score": 8, "desc": "Provides agent-assisted video generation and editing workflows.", "note": "Try with a single short clip first; workflow and dependency overhead is heavier than a plain screen recorder.", "view": "Review / comparison", "url": "https://github.com/OpenMontageInc/OpenMontage"}, {"id": 20, "cat": "Video, Audio & Imaging", "name": "OpenCut", "score": 8, "desc": "Provides timeline-based video editing in the browser.", "note": "opencut.app currently serves the Classic editor. The linked GitHub repo is for the new version in development; the Classic source repo is archived. https://opencut.app/", "view": "Review / comparison", "url": "https://github.com/OpenCut-app/OpenCut"}, {"id": 21, "cat": "Video, Audio & Imaging", "name": "DonkeyCut", "score": 8, "desc": "Video editor with a multi-track timeline.", "note": "Interesting local media processing; test export and browser limits with a sample.", "view": "Review / comparison", "url": "https://github.com/DonkeyCut/Donkey"}, {"id": 22, "cat": "Video, Audio & Imaging", "name": "VoiceStudio", "score": 8, "desc": "Brings speech synthesis and audio processing together in a local studio.", "note": "Voiceover prototype; check model requirements and voice usage permissions.", "view": "Review / comparison", "url": "https://github.com/debpalash/VoiceStudio"}, {"id": 23, "cat": "Video, Audio & Imaging", "name": "Z-Image", "score": 8, "desc": "A family of text-to-image generation models.", "note": "Visual prototyping; evaluate hardware requirements and weight licenses per variant.", "view": "Review / comparison", "url": "https://github.com/Tongyi-MAI/Z-Image"}, {"id": 24, "cat": "Video, Audio & Imaging", "name": "img2threejs", "score": 6, "desc": "Attempts to generate interactive Three.js scene drafts from images.", "note": "Quick prototype; do not expect precise, production-ready 3D geometry.", "view": "Review / comparison", "url": "https://github.com/img2threejs/img2threejs"}, {"id": 25, "cat": "Video, Audio & Imaging", "name": "machinevision-toolbox-python", "score": 8, "desc": "Python tools for camera geometry, image processing, and computer vision.", "note": "Strong for education and research; not a UI meant to port directly to the browser.", "view": "Review / comparison", "url": "https://github.com/petercorke/machinevision-toolbox-python"}, {"id": 26, "cat": "Video, Audio & Imaging", "name": "wasm-vips", "score": 8, "desc": "Brings the libvips image processing engine to WebAssembly.", "note": "Strong candidate for heavy image tools; benchmark memory and file format limits.", "view": "Review / comparison", "url": "https://github.com/kleisauke/wasm-vips"}, {"id": 27, "cat": "Video, Audio & Imaging", "name": "ffmpeg.wasm", "score": 8, "desc": "Runs FFmpeg media operations via WebAssembly.", "note": "Good for local conversion; has memory and speed limits on large files.", "view": "Review / comparison", "url": "https://github.com/ffmpegwasm/ffmpeg.wasm"}, {"id": 28, "cat": "PDF, Documents & Visual Tools", "name": "paperless-ngx", "score": 9, "desc": "Archives documents with OCR, tagging, and full-text search.", "note": "For building your own archive; requires a continuously running service.", "view": "Review / comparison", "url": "https://github.com/paperless-ngx/paperless-ngx"}, {"id": 29, "cat": "PDF, Documents & Visual Tools", "name": "markitdown", "score": 9, "desc": "Extracts Markdown text from various document formats.", "note": "Good intermediate layer for search and indexing; does not convert with pixel precision.", "view": "Review / comparison", "url": "https://github.com/microsoft/markitdown"}, {"id": 30, "cat": "PDF, Documents & Visual Tools", "name": "docling", "score": 8, "desc": "Extracts document layout, text, and tables in structured form.", "note": "Bulk document ingestion; verify sample outputs on complex pages.", "view": "Review / comparison", "url": "https://github.com/docling-project/docling"}, {"id": 31, "cat": "PDF, Documents & Visual Tools", "name": "Nano-PDF", "score": 6, "desc": "Performs visual edits on PDF pages using natural language.", "note": "Interesting for slide drafts; do not rely on it for searchable text or strict document integrity.", "view": "Review / comparison", "url": "https://github.com/gavrielc/Nano-PDF"}, {"id": 32, "cat": "PDF, Documents & Visual Tools", "name": "lookscanned.io", "score": 8, "desc": "Gives PDFs a scanned-paper appearance.", "note": "Use for visual effect; keep the original if searchability and accessibility are needed.", "view": "Review / comparison", "url": "https://github.com/lookscanned/lookscanned.io"}, {"id": 33, "cat": "PDF, Documents & Visual Tools", "name": "pdfme", "score": 9, "desc": "Generates forms, certificates, and similar PDFs from templates.", "note": "Strong for repetitive document generation; not a general-purpose PDF editor.", "view": "Review / comparison", "url": "https://github.com/pdfme/pdfme"}, {"id": 34, "cat": "PDF, Documents & Visual Tools", "name": "texify", "score": 7, "desc": "Aims to extract editable LaTeX from equation images.", "note": "Fast draft for formulas; human verification is essential for mathematical accuracy.", "view": "Review / comparison", "url": "https://github.com/VikParuchuri/texify"}, {"id": 35, "cat": "PDF, Documents & Visual Tools", "name": "heyo-docs", "score": 6, "desc": "Generates software documentation sites from Markdown and API specs.", "note": "Candidate for a new docs site; adds maintenance overhead to an already simple site.", "view": "Review / comparison", "url": "https://github.com/heyo-sh/heyo-docs"}, {"id": 36, "cat": "PDF, Documents & Visual Tools", "name": "markmap", "score": 9, "desc": "Converts Markdown heading structures into interactive mind maps.", "note": "Map notes in one step; complex relationship graphs require a dedicated tool.", "view": "Review / comparison", "url": "https://github.com/markmap/markmap"}, {"id": 37, "cat": "PDF, Documents & Visual Tools", "name": "image-scrubber", "score": 8, "desc": "Makes it easy to strip image metadata and obscure selected regions.", "note": "Good starting point before sharing; do not treat blurring as secure redaction.", "view": "Review / comparison", "url": "https://github.com/everestpipkin/image-scrubber"}, {"id": 38, "cat": "PDF, Documents & Visual Tools", "name": "ShareClean", "score": 7, "desc": "Strips known tracking parameters from URLs.", "note": "Quick sharing utility; check that functional URL parameters remain intact.", "view": "Review / comparison", "url": "https://github.com/OmarH-creator/ShareClean"}, {"id": 39, "cat": "PDF, Documents & Visual Tools", "name": "qrazybox", "score": 8, "desc": "Helps inspect QR codes cell by cell.", "note": "Useful for analyzing partially damaged codes; no guarantee every code can be recovered.", "view": "Review / comparison", "url": "https://github.com/Merricx/qrazybox"}, {"id": 40, "cat": "PDF, Documents & Visual Tools", "name": "svg-path-editor", "score": 8, "desc": "Visually edits points and curves of an SVG path.", "note": "Fast tweaks to a single vector path; not a full vector illustration suite.", "view": "Review / comparison", "url": "https://github.com/Yqnn/svg-path-editor"}, {"id": 41, "cat": "PDF, Documents & Visual Tools", "name": "jsoncrack.com", "score": 8, "desc": "Visualizes JSON and similar structured data as an interactive graph.", "note": "Explore nested data; views can get crowded on very large files.", "view": "Review / comparison", "url": "https://github.com/AykutSarac/jsoncrack.com"}, {"id": 42, "cat": "PDF, Documents & Visual Tools", "name": "csv-repair", "score": 6, "desc": "Offers a repair approach for malformed CSV inputs.", "note": "Compare output against the original; file structure is not always unambiguous.", "view": "Review / comparison", "url": "https://github.com/hsr88/csv-repair"}, {"id": 43, "cat": "PDF, Documents & Visual Tools", "name": "AperiSolve", "score": 7, "desc": "Forensic analysis interface for inspecting images across multiple views.", "note": "For education and your own files; do not upload sensitive files to online instances.", "view": "Review / comparison", "url": "https://github.com/Zeecka/AperiSolve"}, {"id": 44, "cat": "File Sharing & Local Servers", "name": "FileSync", "score": 8, "desc": "Provides WebRTC-based peer-to-peer file transfer and synchronization.", "note": "Good candidate for browser transfers; test network behavior and disconnect recovery.", "view": "Review / comparison", "url": "https://github.com/polius/FileSync"}, {"id": 45, "cat": "File Sharing & Local Servers", "name": "altersend", "score": 8, "desc": "Direct file transfer between devices, with an option to receive via browser.", "note": "Built for desktop and mobile ecosystems; do not assume the sender is a pure web app.", "view": "Review / comparison", "url": "https://github.com/denislupookov/altersend"}, {"id": 46, "cat": "File Sharing & Local Servers", "name": "PairDrop", "score": 8, "desc": "Offers browser-based sharing between nearby or paired devices.", "note": "Quick to use; account for the signaling service when self-hosting.", "view": "Review / comparison", "url": "https://github.com/schlagmichdoch/PairDrop"}, {"id": 47, "cat": "File Sharing & Local Servers", "name": "filepizza", "score": 8, "desc": "Transfers files between browsers via a shareable link.", "note": "Strong UX for one-off sends; the sender's session may need to stay open.", "view": "Review / comparison", "url": "https://github.com/kern/filepizza"}, {"id": 48, "cat": "File Sharing & Local Servers", "name": "obsidian-byoc", "score": 7, "desc": "Syncs an Obsidian vault with a user-chosen cloud provider.", "note": "Use your own storage; syncing is not the same as backing up.", "view": "Review / comparison", "url": "https://github.com/winters27/obsidian-byoc"}, {"id": 49, "cat": "File Sharing & Local Servers", "name": "CasaOS", "score": 8, "desc": "Aggregates home server apps and storage into a single dashboard.", "note": "For setting up a local server; not a standalone desktop end-user app.", "view": "Review / comparison", "url": "https://github.com/IceWhaleTech/CasaOS"}, {"id": 50, "cat": "Data, Maps & Browser Infrastructure", "name": "duckdb-wasm", "score": 9, "desc": "Runs analytical SQL in the browser on data files like CSV and Parquet.", "note": "Great for querying sizable tables quickly; subject to browser memory limits.", "view": "Review / comparison", "url": "https://github.com/duckdb/duckdb-wasm"}, {"id": 51, "cat": "Data, Maps & Browser Infrastructure", "name": "sql.js", "score": 9, "desc": "Opens and queries SQLite databases in the browser via JavaScript/WebAssembly.", "note": "Local database editing; save the modified output explicitly.", "view": "Review / comparison", "url": "https://github.com/sql-js/sql.js"}, {"id": 52, "cat": "Data, Maps & Browser Infrastructure", "name": "cytoscape.js", "score": 9, "desc": "Visualizes node-and-edge networks and provides graph analysis tools.", "note": "Great for relationship maps and scientific networks; requires choosing a usable layout.", "view": "Review / comparison", "url": "https://github.com/cytoscape/cytoscape.js"}, {"id": 53, "cat": "Data, Maps & Browser Infrastructure", "name": "GeoLibre", "score": 8, "desc": "Opens, visualizes, and analyzes geospatial data in the browser or desktop.", "note": "Mapping prototype; remote data access and CORS terms may vary.", "view": "Review / comparison", "url": "https://github.com/opengeos/GeoLibre"}, {"id": 54, "cat": "Data, Maps & Browser Infrastructure", "name": "openscad-wasm", "score": 8, "desc": "Brings code-defined parametric CAD models to the browser.", "note": "Good for dimension-driven 3D parts; complex models can run heavy.", "view": "Review / comparison", "url": "https://github.com/openscad/openscad-wasm"}, {"id": 55, "cat": "Data, Maps & Browser Infrastructure", "name": "Pascal Editor", "score": 8, "desc": "Allows editing buildings and interiors in a 2D/3D scene.", "note": "For visual planning; do not assume production CAD/BIM precision.", "view": "Review / comparison", "url": "https://github.com/pascalorg/editor"}, {"id": 56, "cat": "Data, Maps & Browser Infrastructure", "name": "MarkovJunior", "score": 8, "desc": "Generates 2D/3D scenes from small pattern-rewriting rules.", "note": "Great for maze or voxel design; try the built-in examples first.", "view": "Review / comparison", "url": "https://github.com/mxgmn/MarkovJunior"}, {"id": 57, "cat": "Data, Maps & Browser Infrastructure", "name": "MarkovJuniorWeb", "score": 7, "desc": "Provides browser access to the MarkovJunior workflow.", "note": "Explore rules without installing; do not assume version parity with the main engine.", "view": "Review / comparison", "url": "https://github.com/Yuu6883/MarkovJuniorWeb"}, {"id": 58, "cat": "Data, Maps & Browser Infrastructure", "name": "v86", "score": 8, "desc": "Emulates an x86 computer in the browser.", "note": "For education and nostalgia; do not expect native hardware performance or access.", "view": "Review / comparison", "url": "https://github.com/copy/v86"}, {"id": 59, "cat": "Data, Maps & Browser Infrastructure", "name": "webvm", "score": 7, "desc": "Runs a Linux userland environment inside the browser.", "note": "Zero-install experimentation; not equivalent to a local terminal or full desktop VM.", "view": "Review / comparison", "url": "https://github.com/leaningtech/webvm"}, {"id": 60, "cat": "Data, Maps & Browser Infrastructure", "name": "jupyterlite", "score": 8, "desc": "Brings the Jupyter experience into the browser.", "note": "Great for small educational notebooks; not all Python packages are supported.", "view": "Review / comparison", "url": "https://github.com/jupyterlite/jupyterlite"}, {"id": 61, "cat": "Data, Maps & Browser Infrastructure", "name": "pyodide", "score": 9, "desc": "Runs Python and selected scientific packages in the browser.", "note": "Good for tutorials and local computation; do not expect full parity with native Python.", "view": "Review / comparison", "url": "https://github.com/pyodide/pyodide"}, {"id": 62, "cat": "Data, Maps & Browser Infrastructure", "name": "nautilus_trader", "score": 8, "desc": "Event-driven framework for developing and backtesting quantitative strategies.", "note": "Start with simulation; fees, slippage, and live trading risks are separate.", "view": "Review / comparison", "url": "https://github.com/nautechsystems/nautilus_trader"}, {"id": 63, "cat": "Data, Maps & Browser Infrastructure", "name": "Leaflet-GIS-Web-App", "score": 7, "desc": "Sample web map application for working with geospatial data on Leaflet.", "note": "Starting point for a GIS UI; test file format coverage.", "view": "Review / comparison", "url": "https://github.com/abport/Leaflet-GIS-Web-App"}, {"id": 64, "cat": "Data, Maps & Browser Infrastructure", "name": "tryjs", "score": 7, "desc": "Small playground for trying JavaScript/TypeScript in the browser.", "note": "Handy for quick snippets; not a replacement for a production dev environment.", "view": "Review / comparison", "url": "https://github.com/berkinduz/tryjs"}, {"id": 65, "cat": "Science & Computational Chemistry", "name": "3Dmol.js", "score": 9, "desc": "Renders molecules and proteins in 3D inside the browser.", "note": "For local visualization; a rendering is not a computational or validation result.", "view": "Review / comparison", "url": "https://github.com/3dmol/3Dmol.js"}, {"id": 66, "cat": "Science & Computational Chemistry", "name": "molstar-components", "score": 7, "desc": "Helps integrate Mol*-based molecular visualization using components.", "note": "Integration example; do not confuse with the project's main viewer.", "view": "Review / comparison", "url": "https://github.com/molstar/molstar-components"}, {"id": 67, "cat": "Science & Computational Chemistry", "name": "rdkit-js", "score": 9, "desc": "Exposes a subset of RDKit chemistry functionality via JavaScript/WebAssembly.", "note": "Great for SMILES validation, 2D drawing, and similarity; narrower scope than desktop RDKit.", "view": "Review / comparison", "url": "https://github.com/rdkit/rdkit-js"}, {"id": 68, "cat": "Science & Computational Chemistry", "name": "ketcher", "score": 9, "desc": "Web editor for drawing molecules and chemical reactions.", "note": "Structure drawing and chemical input; watch service choices for advanced operations.", "view": "Review / comparison", "url": "https://github.com/epam/ketcher"}, {"id": 69, "cat": "Science & Computational Chemistry", "name": "sci-form", "score": 8, "desc": "Library for generating conformers of organic molecules.", "note": "For initial 3D structures in the browser; not a metal coordination or final force-field guarantee.", "view": "Review / comparison", "url": "https://github.com/jigonzalez930209/sci-form"}, {"id": 70, "cat": "Science & Computational Chemistry", "name": "smilesDrawer", "score": 8, "desc": "Converts SMILES strings into 2D molecular drawings.", "note": "Lightweight visual preview; chemical validation and 3D generation are separate tasks.", "view": "Review / comparison", "url": "https://github.com/reymond-group/smilesDrawer"}, {"id": 71, "cat": "Publishing, SEO & Product Infrastructure", "name": "searxng", "score": 9, "desc": "Aggregates results from multiple search engines on your own server.", "note": "Not an independent web index; depends on upstream search providers.", "view": "Review / comparison", "url": "https://github.com/searxng/searxng"}, {"id": 72, "cat": "Publishing, SEO & Product Infrastructure", "name": "seo-monster", "score": 7, "desc": "Automation tools bringing SEO audits into an agent or integration layer.", "note": "For internal use; crawl data does not guarantee search rankings.", "view": "Review / comparison", "url": "https://github.com/avansaber/seo-monster"}, {"id": 73, "cat": "Publishing, SEO & Product Infrastructure", "name": "PlacesToPostYourStartup", "score": 7, "desc": "Lists communities and directories where you can submit a product for promotion.", "note": "Good for building a shortlist; verify each link's freshness and audience fit.", "view": "Review / comparison", "url": "https://github.com/mmccaff/PlacesToPostYourStartup"}, {"id": 74, "cat": "Publishing, SEO & Product Infrastructure", "name": "NoSignups (formerly FckSignups)", "score": 8, "desc": "A discovery directory pointing to tools that require no signup.", "note": "Does not host the tools; listed projects have their own licenses.", "view": "Review / comparison", "url": "https://github.com/BraveOPotato/NoSignups"}, {"id": 75, "cat": "Publishing, SEO & Product Infrastructure", "name": "postiz-app", "score": 8, "desc": "Provides content scheduling and publishing across multiple social channels.", "note": "Account for operations, API permissions, and updates when self-hosting.", "view": "Review / comparison", "url": "https://github.com/gitroomhq/postiz-app"}, {"id": 76, "cat": "Publishing, SEO & Product Infrastructure", "name": "BillionMail", "score": 7, "desc": "Manages mailing lists and newsletter delivery on your own server.", "note": "Sending reputation and deliverability responsibility also fall on you.", "view": "Review / comparison", "url": "https://github.com/Billionmail/BillionMail"}, {"id": 77, "cat": "Publishing, SEO & Product Infrastructure", "name": "TaxHacker", "score": 7, "desc": "Pre-accounting tool that classifies receipts, invoices, and transactions with AI.", "note": "Test on your own sample data; does not replace professional accounting review.", "view": "Review / comparison", "url": "https://github.com/vas3k/TaxHacker"}, {"id": 78, "cat": "Publishing, SEO & Product Infrastructure", "name": "linky", "score": 7, "desc": "Collects links on a single profile page.", "note": "Good for a quick link-in-bio page; test advanced needs separately.", "view": "Review / comparison", "url": "https://github.com/trylinky/linky"}, {"id": 79, "cat": "Publishing, SEO & Product Infrastructure", "name": "LinkStack", "score": 8, "desc": "Creates a self-hosted link profile page.", "note": "For owning your domain and data; requires server maintenance.", "view": "Review / comparison", "url": "https://github.com/LinkStackOrg/LinkStack"}, {"id": 80, "cat": "Publishing, SEO & Product Infrastructure", "name": "littlelink", "score": 8, "desc": "Provides a clean template for a single-page link profile.", "note": "Lightest option; do not expect user accounts or an admin dashboard.", "view": "Review / comparison", "url": "https://github.com/sethcottle/littlelink"}, {"id": 81, "cat": "Publishing, SEO & Product Infrastructure", "name": "Instatic", "score": 7, "desc": "Self-hostable visual site builder / CMS concept.", "note": "Interesting for prototypes; verify updates and export paths before production.", "view": "Review / comparison", "url": "https://github.com/CoreBunch/Instatic"}, {"id": 82, "cat": "Publishing, SEO & Product Infrastructure", "name": "saas-starter", "score": 8, "desc": "Next.js SaaS starter with authentication, dashboard, and billing scaffolding.", "note": "Not a turnkey product; verify payment provider and country compliance.", "view": "Review / comparison", "url": "https://github.com/nextjs/saas-starter"}, {"id": 83, "cat": "Publishing, SEO & Product Infrastructure", "name": "Kotahi", "score": 8, "desc": "Manages academic manuscript submission, peer review, and publishing workflows.", "note": "For customizable editorial workflows; budget for setup and training.", "view": "Review / comparison", "url": "https://github.com/eLifePathways/Kotahi"}, {"id": 84, "cat": "Publishing, SEO & Product Infrastructure", "name": "janeway", "score": 8, "desc": "Combines journal operations, peer review, and open-access publishing.", "note": "For launching a journal; test version upgrades and migration plans.", "view": "Review / comparison", "url": "https://github.com/openlibhums/janeway"}, {"id": 85, "cat": "Publishing, SEO & Product Infrastructure", "name": "hotcrp", "score": 8, "desc": "Manages conference submissions, program committees, and reviews.", "note": "Strong for conferences; do not expect a full journal portal.", "view": "Review / comparison", "url": "https://github.com/kohler/hotcrp"}, {"id": 86, "cat": "Publishing, SEO & Product Infrastructure", "name": "ojs", "score": 9, "desc": "Manages journal submissions, peer review, editing, and publishing end to end.", "note": "For those seeking mature journal infrastructure; still requires ongoing maintenance.", "view": "Review / comparison", "url": "https://github.com/pkp/ojs"}, {"id": 87, "cat": "Publishing, SEO & Product Infrastructure", "name": "the-book-of-secret-knowledge", "score": 8, "desc": "Curated reference guide of links and notes on sysadmin and developer tools.", "note": "Handy for VPS troubleshooting discovery; never run commands without verifying against official docs.", "view": "Review / comparison", "url": "https://github.com/trimstray/the-book-of-secret-knowledge"}, {"id": 88, "cat": "Security & Systems Administration", "name": "cilium", "score": 9, "desc": "Manages Kubernetes networking, network policies, and observability with eBPF.", "note": "Powerful for cluster infrastructure; not a library to drop into a small web tool.", "view": "Review / comparison", "url": "https://github.com/cilium/cilium"}, {"id": 89, "cat": "Security & Systems Administration", "name": "ghidra", "score": 9, "desc": "Reverse engineering suite for analyzing compiled programs.", "note": "For your own software and authorized analysis; comes with a learning curve.", "view": "Review / comparison", "url": "https://github.com/NationalSecurityAgency/ghidra"}, {"id": 90, "cat": "Security & Systems Administration", "name": "enigma-simulator", "score": 7, "desc": "Simulates the behavior of the historical Enigma cipher machine.", "note": "For cryptography history and education; not a modern security system.", "view": "Review / comparison", "url": "https://github.com/NationalSecurityAgency/enigma-simulator"}, {"id": 91, "cat": "Security & Systems Administration", "name": "BAM", "score": 7, "desc": "Provides insights into program structure during binary file analysis.", "note": "For defensive file inspection; never base security decisions on a single tool.", "view": "Review / comparison", "url": "https://github.com/nsacyber/BAM"}, {"id": 92, "cat": "Security & Systems Administration", "name": "Crucix", "score": 7, "desc": "Aggregates open data sources into a single event and monitoring dashboard.", "note": "For source discovery; do not make decisions without independent verification.", "view": "Review / comparison", "url": "https://github.com/calesthio/Crucix"}, {"id": 93, "cat": "Security & Systems Administration", "name": "situation-monitor", "score": 7, "desc": "Collects news and geopolitical open data into a single map/dashboard.", "note": "Good for ideas and prototypes; check data source terms and licensing.", "view": "Review / comparison", "url": "https://github.com/hipcityreg/situation-monitor"}, {"id": 94, "cat": "Security & Systems Administration", "name": "sherlock", "score": 8, "desc": "Searches for a username across various public websites.", "note": "For auditing your own account footprint; the same handle does not prove the same person.", "view": "Review / comparison", "url": "https://github.com/sherlock-project/sherlock"}, {"id": 95, "cat": "Security & Systems Administration", "name": "maigret", "score": 7, "desc": "Collects username matches from open sources.", "note": "Verify outputs manually; a match is not proof of identity.", "view": "Review / comparison", "url": "https://github.com/soxoj/maigret"}, {"id": 96, "cat": "Security & Systems Administration", "name": "strix", "score": 5, "desc": "Agent project focused on autonomous security testing.", "note": "Not recommended for general use; requires broad authorization and human oversight.", "view": "Review / comparison", "url": "https://github.com/usestrix/strix"}, {"id": 97, "cat": "Security & Systems Administration", "name": "METATRON", "score": 5, "desc": "Experimental project for interpreting security recon outputs with an agent.", "note": "Kept as a historical review record, not a production tool.", "view": "Review / comparison", "url": "https://github.com/sooryathejas/METATRON"}, {"id": 98, "cat": "Security & Systems Administration", "name": "HellPot", "score": 5, "desc": "Takes a honeypot approach to bot traffic.", "note": "Monitoring and educational context; not a default solution for production sites.", "view": "Review / comparison", "url": "https://github.com/yunginnanet/HellPot"}, {"id": 99, "cat": "Security & Systems Administration", "name": "malicious-pdf", "score": 4, "desc": "Test project documenting risky PDF behaviors for security research.", "note": "Not recommended for general use; prefer safe document inspection approaches.", "view": "Review / comparison", "url": "https://github.com/jonaslejon/malicious-pdf"}, {"id": 100, "cat": "Security & Systems Administration", "name": "Goby", "score": 6, "desc": "Browser extension approach enabling agent interaction with web pages.", "note": "Evaluate only on authorized tasks with explicit user supervision.", "view": "Review / comparison", "url": "https://github.com/juguang/Goby"}, {"id": 101, "cat": "File Sharing & Local Servers", "name": "PeerDrop", "score": 8, "desc": "Single-page peer-to-peer file transfer between browsers.", "note": "Lightweight starting point; check external signaling dependencies and network behavior.", "view": "Review / comparison", "url": "https://github.com/BlackCreepyCat/PeerDrop.html"}, {"id": 102, "cat": "File Sharing & Local Servers", "name": "freedrop", "score": 8, "desc": "Aims to share files between browser and command line via WebRTC.", "note": "Test user experience and network compatibility on both ends.", "view": "Review / comparison", "url": "https://github.com/tiann/freedrop"}, {"id": 103, "cat": "File Sharing & Local Servers", "name": "zero-share", "score": 7, "desc": "WebRTC sharing tool supporting serverless peer pairing.", "note": "Interesting for closed-network experiments; both sides must complete pairing steps.", "view": "Review / comparison", "url": "https://github.com/ntsd/zero-share"}, {"id": 104, "cat": "File Sharing & Local Servers", "name": "thinair", "score": 7, "desc": "Static web page offering WebRTC pairing over QR codes or audio.", "note": "Experimental and lightweight; verify license and client compatibility before integrating.", "view": "Review / comparison", "url": "https://github.com/mbarlow/thinair"}, {"id": 105, "cat": "Data, Maps & Browser Infrastructure", "name": "cytoscape-web", "score": 8, "desc": "Cytoscape web application for inspecting and styling complex networks in the browser.", "note": "For those wanting a ready-made app; Cytoscape.js is a separate library.", "view": "Review / comparison", "url": "https://github.com/cytoscape/cytoscape-web"}, {"id": 106, "cat": "Data, Maps & Browser Infrastructure", "name": "BrowserSnip", "score": 7, "desc": "Toolbox performing video and PDF operations inside the browser.", "note": "Quick solution for single tasks; measure performance limits on large videos.", "view": "Review / comparison", "url": "https://github.com/ningtoba/BrowserSnip"}, {"id": 107, "cat": "Data, Maps & Browser Infrastructure", "name": "omne", "score": 7, "desc": "Bundles browser-based tools that require no file uploads.", "note": "Handy for trying multiple small utilities; verify each feature individually.", "view": "Review / comparison", "url": "https://github.com/freezer71/omne"}, {"id": 108, "cat": "Video, Audio & Imaging", "name": "machine-vision-fabric", "score": 7, "desc": "Chains image processing via local nodes written in different languages.", "note": "For industrial prototypes; investigate Windows/Python/C++ environment compatibility.", "view": "Review / comparison", "url": "https://github.com/hmetgundogdu/machine-vision-fabric"}, {"id": 109, "cat": "Science & Computational Chemistry", "name": "AutoDock-GPU", "score": 8, "desc": "Accelerates AutoDock calculations on compatible hardware.", "note": "Research engine; do not equate docking scores with experimental potency.", "view": "Review / comparison", "url": "https://github.com/forlilab/AutoDock-GPU"}, {"id": 110, "cat": "Science & Computational Chemistry", "name": "Meeko", "score": 8, "desc": "Provides input preparation and output conversion for molecular docking.", "note": "Independently verify prepared structures and protonation states.", "view": "Review / comparison", "url": "https://github.com/forlilab/Meeko"}, {"id": 111, "cat": "PDF, Documents & Visual Tools", "name": "Granite Docling 258M", "score": 7, "desc": "Compact model aimed at extracting scientific document layout, text, and tables.", "note": "Benchmark equation OCR accuracy on your own samples.", "view": "Review / comparison", "url": "https://huggingface.co/ibm-granite/granite-docling-258M"}, {"id": 112, "cat": "Security & Systems Administration", "name": "GRASSMARLIN", "score": 6, "desc": "Visualizes passive network data for industrial network visibility.", "note": "Authorized environments only; older dependencies should be tested on modern setups.", "view": "Review / comparison", "url": "https://github.com/nsacyber/GRASSMARLIN"}, {"id": 113, "cat": "Security & Systems Administration", "name": "Mitigating-Web-Shells", "score": 7, "desc": "Defensive guide for mitigating web shell risks on web servers.", "note": "Starting point for general security controls; does not replace organizational policy.", "view": "Review / comparison", "url": "https://github.com/nsacyber/Mitigating-Web-Shells"}, {"id": 114, "cat": "Data, Maps & Browser Infrastructure", "name": "qgis-latlontools-plugin", "score": 7, "desc": "Reads coordinates and converts between coordinate notations inside QGIS.", "note": "Useful for field data and coordinate cleanup.", "view": "Review / comparison", "url": "https://github.com/NationalSecurityAgency/qgis-latlontools-plugin"}, {"id": 115, "cat": "Data, Maps & Browser Infrastructure", "name": "qgis-shapetools-plugin", "score": 7, "desc": "Provides geodesic measurement and shape generation tools inside QGIS.", "note": "Pay attention to planar vs. ellipsoidal geometry differences.", "view": "Review / comparison", "url": "https://github.com/NationalSecurityAgency/qgis-shapetools-plugin"}, {"id": 116, "cat": "Data, Maps & Browser Infrastructure", "name": "qgis-kmltools-plugin", "score": 7, "desc": "Simplifies importing and exporting KML data in QGIS.", "note": "Useful for bringing Google Earth files into other mapping workflows.", "view": "Review / comparison", "url": "https://github.com/NationalSecurityAgency/qgis-kmltools-plugin"}, {"id": 117, "cat": "Data, Maps & Browser Infrastructure", "name": "qgis-earthsunmoon-plugin", "score": 7, "desc": "Provides Sun, Moon, and daylight calculations on the map.", "note": "Check timezone and data source assumptions.", "view": "Review / comparison", "url": "https://github.com/NationalSecurityAgency/qgis-earthsunmoon-plugin"}, {"id": 118, "cat": "Data, Maps & Browser Infrastructure", "name": "qgis-datetimetools-plugin", "score": 6, "desc": "Creates date- and time-based visualizations for QGIS data.", "note": "Useful for inspecting timestamped geospatial records.", "view": "Review / comparison", "url": "https://github.com/NationalSecurityAgency/qgis-datetimetools-plugin"}, {"id": 119, "cat": "Science & Computational Chemistry", "name": "fractalrabbit", "score": 6, "desc": "Simulates synthetic trajectory data for intermittent observation scenarios.", "note": "Generates synthetic data; does not validate real-world motion.", "view": "Review / comparison", "url": "https://github.com/NationalSecurityAgency/fractalrabbit"}, {"id": 120, "cat": "Data, Maps & Browser Infrastructure", "name": "dm3k", "score": 5, "desc": "Experimental sample project for decision and optimization problems.", "note": "Research note; not a replacement for general optimization libraries.", "view": "Review / comparison", "url": "https://code.nsa.gov/#dm3k"}, {"id": 121, "cat": "Security & Systems Administration", "name": "Event-Forwarding-Guidance", "score": 7, "desc": "Defensive guide on centrally collecting Windows event logs.", "note": "Use as a reference when designing organizational logging policies.", "view": "Review / comparison", "url": "https://github.com/nsacyber/Event-Forwarding-Guidance"}, {"id": 122, "cat": "Security & Systems Administration", "name": "CertificateAuthoritySituationalAwareness", "score": 6, "desc": "Inventory approach for Windows certificate authorities and trust roots.", "note": "For enterprise defense; evaluate alert meanings manually.", "view": "Review / comparison", "url": "https://code.nsa.gov/"}, {"id": 123, "cat": "Security & Systems Administration", "name": "HIRS", "score": 7, "desc": "Tools for verifying hardware and supply-chain integrity.", "note": "Valuable in enterprise infrastructure; requires specialized hardware and setup.", "view": "Review / comparison", "url": "https://github.com/nsacyber/HIRS"}, {"id": 124, "cat": "Security & Systems Administration", "name": "SeaBee", "score": 6, "desc": "Provides policy-based access control for eBPF objects.", "note": "For specialized Linux environments; not a general network security product.", "view": "Review / comparison", "url": "https://github.com/NationalSecurityAgency/SeaBee"}, {"id": 125, "cat": "Security & Systems Administration", "name": "simp-core", "score": 7, "desc": "Security-focused configuration and compliance components for Linux systems.", "note": "For enterprise systems; verify current policy and distro support.", "view": "Review / comparison", "url": "https://github.com/simp/simp-core"}, {"id": 126, "cat": "Data, Maps & Browser Infrastructure", "name": "Magika", "score": 7, "desc": "Uses AI to detect file types from actual content rather than file extensions.", "note": "", "view": "Quick scan", "url": "https://github.com/google/magika"}, {"id": 127, "cat": "PDF, Documents & Visual Tools", "name": "arXiv LaTeX Cleaner", "score": 8, "desc": "Cleans LaTeX projects to make them ready for arXiv submission.", "note": "", "view": "Quick scan", "url": "https://github.com/google-research/arxiv-latex-cleaner"}, {"id": 128, "cat": "Video, Audio & Imaging", "name": "Draco", "score": 8, "desc": "Compresses 3D meshes and point clouds.", "note": "", "view": "Quick scan", "url": "https://github.com/google/draco"}, {"id": 129, "cat": "Video, Audio & Imaging", "name": "model-viewer", "score": 8, "desc": "Displays GLB/GLTF 3D models interactively in the browser.", "note": "", "view": "Quick scan", "url": "https://github.com/google/model-viewer"}, {"id": 130, "cat": "Security & Systems Administration", "name": "OSV-Scanner", "score": 9, "desc": "Scans dependencies (package-lock, requirements, pom.xml, etc.) for CVEs.", "note": "", "view": "Quick scan", "url": "https://github.com/google/osv-scanner"}, {"id": 131, "cat": "Data, Maps & Browser Infrastructure", "name": "libphonenumber", "score": 8, "desc": "Parses, formats, and validates phone numbers structurally.", "note": "", "view": "Quick scan", "url": "https://github.com/google/libphonenumber"}, {"id": 132, "cat": "Video, Audio & Imaging", "name": "Butteraugli", "score": 7, "desc": "Measures perceptual quality differences between two images.", "note": "", "view": "Quick scan", "url": "https://github.com/google/butteraugli"}, {"id": 133, "cat": "Data, Maps & Browser Infrastructure", "name": "Brotli", "score": 8, "desc": "Modern data compression.", "note": "", "view": "Quick scan", "url": "https://github.com/google/brotli"}, {"id": 134, "cat": "Video, Audio & Imaging", "name": "Lyra", "score": 7, "desc": "Compresses speech at very low bitrates.", "note": "", "view": "Quick scan", "url": "https://github.com/google/lyra"}, {"id": 135, "cat": "Publishing, SEO & Product Infrastructure", "name": "Material Symbols", "score": 8, "desc": "Google's comprehensive icon system.", "note": "", "view": "Quick scan", "url": "https://github.com/google/material-design-icons"}, {"id": 136, "cat": "AI & Developer Agents", "name": "Google LangExtract", "score": 8, "desc": "Extracts structured information from long, unstructured text using LLMs while grounding each extraction to its exact source location.", "note": "", "view": "Quick scan", "url": "https://github.com/google/langextract"}, {"id": 137, "cat": "Data, Maps & Browser Infrastructure", "name": "TabFM", "score": 7, "desc": "Pretrained foundation model for regression and classification on tabular data.", "note": "", "view": "Quick scan", "url": "https://github.com/google-research/tabfm"}, {"id": 138, "cat": "Data, Maps & Browser Infrastructure", "name": "TimesFM", "score": 8, "desc": "Pretrained model that generates time-series forecasts from historical observations.", "note": "", "view": "Quick scan", "url": "https://github.com/google-research/timesfm"}, {"id": 139, "cat": "Science & Computational Chemistry", "name": "JAX-MD", "score": 7, "desc": "Provides differentiable molecular dynamics on JAX.", "note": "", "view": "Quick scan", "url": "https://github.com/jax-md/jax-md"}, {"id": 140, "cat": "Data, Maps & Browser Infrastructure", "name": "Google OR-Tools", "score": 9, "desc": "Solves scheduling, routing, linear/integer programming, and constraint problems.", "note": "", "view": "Quick scan", "url": "https://github.com/google/or-tools"}, {"id": 141, "cat": "Video, Audio & Imaging", "name": "Frame Interpolation", "score": 7, "desc": "Generates intermediate frames between video frames.", "note": "", "view": "Quick scan", "url": "https://github.com/google-research/frame-interpolation"}, {"id": 142, "cat": "Security & Systems Administration", "name": "Tsunami", "score": 6, "desc": "High-confidence vulnerability scanning for network services.", "note": "", "view": "Quick scan", "url": "https://github.com/google/tsunami-security-scanner"}, {"id": 143, "cat": "Security & Systems Administration", "name": "OSS-Fuzz", "score": 8, "desc": "Continuously fuzzes open-source software.", "note": "", "view": "Quick scan", "url": "https://github.com/google/oss-fuzz"}, {"id": 144, "cat": "Security & Systems Administration", "name": "ClusterFuzz", "score": 7, "desc": "Scalable fuzzing infrastructure.", "note": "", "view": "Quick scan", "url": "https://github.com/google/clusterfuzz"}, {"id": 145, "cat": "Security & Systems Administration", "name": "Syzkaller", "score": 7, "desc": "Kernel fuzzer that hunts for bugs in Linux and other kernels.", "note": "", "view": "Quick scan", "url": "https://github.com/google/syzkaller"}, {"id": 146, "cat": "Security & Systems Administration", "name": "Security Research", "score": 6, "desc": "Google's published security research and technical advisories.", "note": "", "view": "Quick scan", "url": "https://github.com/google/security-research"}, {"id": 147, "cat": "Security & Systems Administration", "name": "TamperChrome", "score": 6, "desc": "Modifies HTTP requests and responses directly in the browser.", "note": "", "view": "Quick scan", "url": "https://github.com/google/tamperchrome"}, {"id": 148, "cat": "Data, Maps & Browser Infrastructure", "name": "Differential Privacy", "score": 7, "desc": "Computes aggregate statistics without revealing individual records.", "note": "", "view": "Quick scan", "url": "https://github.com/google/differential-privacy"}, {"id": 149, "cat": "AI & Developer Agents", "name": "Pyright", "score": 9, "desc": "Static type checker for Python.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/pyright"}, {"id": 150, "cat": "AI & Developer Agents", "name": "Playwright", "score": 9, "desc": "Browser testing and automation framework.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/playwright"}, {"id": 151, "cat": "AI & Developer Agents", "name": "DiskANN", "score": 8, "desc": "Performs approximate nearest-neighbor search over massive vector collections.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/DiskANN"}, {"id": 152, "cat": "AI & Developer Agents", "name": "Microsoft GraphRAG", "score": 8, "desc": "Unlike classic RAG, builds a knowledge graph of people, concepts, organizations, and relationships across documents.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/graphrag"}, {"id": 153, "cat": "AI & Developer Agents", "name": "Kernel Memory", "score": 7, "desc": "Adds persistent knowledge/RAG memory to applications.", "note": "", "view": "Quick scan", "url": "https://github.com/dluc/kernel-memory"}, {"id": 154, "cat": "AI & Developer Agents", "name": "PIKE-RAG", "score": 7, "desc": "Combines domain-specific knowledge and reasoning with RAG.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/PIKE-RAG"}, {"id": 155, "cat": "Security & Systems Administration", "name": "Microsoft BinSkim", "score": 8, "desc": "Statically inspects Windows PE and Linux ELF binaries to report security and correctness issues.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/binskim"}, {"id": 156, "cat": "Security & Systems Administration", "name": "Attack Surface Analyzer", "score": 8, "desc": "Snapshots Windows before and after software installation to compare system changes.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/AttackSurfaceAnalyzer"}, {"id": 157, "cat": "Security & Systems Administration", "name": "RESTler Fuzzer", "score": 7, "desc": "Generates stateful resilience tests from API specifications.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/restler-fuzzer"}, {"id": 158, "cat": "Security & Systems Administration", "name": "DevSkim", "score": 8, "desc": "Security linter that catches dangerous patterns in source code.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/DevSkim"}, {"id": 159, "cat": "Security & Systems Administration", "name": "PyRIT", "score": 6, "desc": "Risk and red-teaming framework for LLM and generative AI systems.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/PyRIT"}, {"id": 160, "cat": "Security & Systems Administration", "name": "MSTICPy", "score": 7, "desc": "Threat intelligence and security analysis tools.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/msticpy"}, {"id": 161, "cat": "Security & Systems Administration", "name": "Wassette", "score": 7, "desc": "Security-focused runtime for executing WebAssembly components over MCP.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/wassette"}, {"id": 162, "cat": "Security & Systems Administration", "name": "Security-101", "score": 7, "desc": "Security education and lab curriculum.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/Security-101"}, {"id": 163, "cat": "Security & Systems Administration", "name": "SandboxSecurityTools", "score": 6, "desc": "Tools for testing Windows sandbox mechanisms.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/SandboxSecurityTools"}, {"id": 164, "cat": "Security & Systems Administration", "name": "REST API Fuzz Testing", "score": 7, "desc": "Infrastructure for integrating tools like RESTler into CI/CD pipelines.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/rest-api-fuzz-testing"}, {"id": 165, "cat": "Science & Computational Chemistry", "name": "MatterGen", "score": 7, "desc": "Generative model for designing novel inorganic crystal materials with target properties.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/mattergen"}, {"id": 166, "cat": "Science & Computational Chemistry", "name": "MatterSim", "score": 7, "desc": "Machine-learning potential for atomistic systems across broad elements, temperatures, and pressures.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/mattersim"}, {"id": 167, "cat": "Science & Computational Chemistry", "name": "BioEmu", "score": 6, "desc": "Uses generative deep learning to sample equilibrium conformational ensembles of proteins rather than a single static structure.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/bioemu"}, {"id": 168, "cat": "Science & Computational Chemistry", "name": "AI2BMD", "score": 6, "desc": "Research project using learned potentials for biomolecular dynamics.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/AI2BMD"}, {"id": 169, "cat": "Science & Computational Chemistry", "name": "Graphormer", "score": 6, "desc": "General-purpose Transformer backbone for molecular graphs.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/Graphormer"}, {"id": 170, "cat": "Science & Computational Chemistry", "name": "BiomedParse", "score": 6, "desc": "Foundation model for object detection, segmentation, and recognition across nine biomedical imaging modalities.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/BiomedParse"}, {"id": 171, "cat": "Data, Maps & Browser Infrastructure", "name": "LightGBM", "score": 9, "desc": "High-performance gradient boosting; well worth benchmarking on dense descriptor datasets.", "note": "", "view": "Quick scan", "url": "https://github.com/lightgbm-org/LightGBM"}, {"id": 172, "cat": "Data, Maps & Browser Infrastructure", "name": "FLAML", "score": 8, "desc": "Low-budget automated model and hyperparameter selection.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/FLAML"}, {"id": 173, "cat": "Data, Maps & Browser Infrastructure", "name": "EconML", "score": 7, "desc": "Causal effect estimation rather than mere correlation.", "note": "", "view": "Quick scan", "url": "https://github.com/py-why/EconML"}, {"id": 174, "cat": "Data, Maps & Browser Infrastructure", "name": "SynapseML", "score": 7, "desc": "Distributed machine learning on Apache Spark.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/SynapseML"}, {"id": 175, "cat": "Data, Maps & Browser Infrastructure", "name": "Data Formulator", "score": 7, "desc": "Natural-language charting and data transformation.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/data-formulator"}, {"id": 176, "cat": "Data, Maps & Browser Infrastructure", "name": "Qlib", "score": 7, "desc": "Financial AI and quantitative investment research platform.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/qlib"}, {"id": 177, "cat": "AI & Developer Agents", "name": "NNI", "score": 6, "desc": "Research toolkit automating model and hyperparameter search.", "note": "", "view": "Quick scan", "url": "https://github.com/microsoft/nni"}, {"id": 178, "cat": "Science & Computational Chemistry", "name": "PhysicsNeMo", "score": 7, "desc": "Physics-AI, PDE, CFD, mesh, and scientific simulation framework.", "note": "", "view": "Quick scan", "url": "https://github.com/NVIDIA/physicsnemo"}, {"id": 179, "cat": "Science & Computational Chemistry", "name": "Warp", "score": 8, "desc": "GPU-accelerated differentiable physics and simulation.", "note": "", "view": "Quick scan", "url": "https://github.com/NVIDIA/warp"}, {"id": 180, "cat": "Science & Computational Chemistry", "name": "BioNeMo", "score": 6, "desc": "Protein, molecular, and biological foundation models.", "note": "", "view": "Quick scan", "url": "https://github.com/NVIDIA/BioNeMo"}, {"id": 181, "cat": "Data, Maps & Browser Infrastructure", "name": "RAPIDS cuML", "score": 7, "desc": "Classical machine learning on GPUs.", "note": "", "view": "Quick scan", "url": "https://github.com/NVIDIA/cuml"}, {"id": 182, "cat": "Data, Maps & Browser Infrastructure", "name": "cuGraph", "score": 7, "desc": "Runs massive graph analytics on GPUs.", "note": "", "view": "Quick scan", "url": "https://github.com/rapidsai/cugraph"}, {"id": 183, "cat": "AI & Developer Agents", "name": "TensorRT-LLM", "score": 7, "desc": "Accelerates local LLMs on NVIDIA GPUs.", "note": "", "view": "Quick scan", "url": "https://github.com/NVIDIA/TensorRT-LLM"}, {"id": 184, "cat": "AI & Developer Agents", "name": "NeMo Retriever", "score": 7, "desc": "Document, table, chart, and image extraction for RAG.", "note": "", "view": "Quick scan", "url": "https://github.com/NVIDIA/NeMo-Retriever"}, {"id": 185, "cat": "Data, Maps & Browser Infrastructure", "name": "cuOpt", "score": 7, "desc": "GPU-accelerated solver for optimization and scheduling.", "note": "", "view": "Quick scan", "url": "https://github.com/NVIDIA/cuopt"}, {"id": 186, "cat": "Video, Audio & Imaging", "name": "nvImageCodec", "score": 8, "desc": "GPU-accelerated image encoding and decoding.", "note": "", "view": "Quick scan", "url": "https://github.com/NVIDIA/nvImageCodec"}, {"id": 187, "cat": "Science & Computational Chemistry", "name": "MONAI", "score": 7, "desc": "Biomedical image analysis framework.", "note": "", "view": "Quick scan", "url": "https://github.com/Project-MONAI/MONAI"}, {"id": 188, "cat": "Security & Systems Administration", "name": "garak", "score": 6, "desc": "LLM vulnerability scanner.", "note": "", "view": "Quick scan", "url": "https://github.com/NVIDIA/garak"}, {"id": 189, "cat": "Security & Systems Administration", "name": "SkillSpector", "score": 6, "desc": "Scans Codex/Claude/MCP skills for security issues before installation.", "note": "", "view": "Quick scan", "url": "https://github.com/NVIDIA/SkillSpector"}, {"id": 190, "cat": "Security & Systems Administration", "name": "NeMo Guardrails", "score": 7, "desc": "Adds behavioral and safety guardrails to LLM applications.", "note": "", "view": "Quick scan", "url": "https://github.com/NVIDIA-NeMo/Guardrails"}, {"id": 191, "cat": "Security & Systems Administration", "name": "Morpheus", "score": 6, "desc": "GPU-accelerated cybersecurity and log analysis.", "note": "", "view": "Quick scan", "url": "https://github.com/nv-morpheus/Morpheus"}, {"id": 192, "cat": "Science & Computational Chemistry", "name": "CUDA Quantum", "score": 7, "desc": "GPU-accelerated quantum computing platform.", "note": "", "view": "Quick scan", "url": "https://github.com/NVIDIA/cuda-quantum"}, {"id": 193, "cat": "Video, Audio & Imaging", "name": "SAM 2", "score": 8, "desc": "Segments and tracks clicked objects across images and video.", "note": "", "view": "Quick scan", "url": "https://github.com/facebookresearch/sam2"}, {"id": 194, "cat": "Video, Audio & Imaging", "name": "Segment Anything", "score": 8, "desc": "Extracts object masks from point or box prompts.", "note": "", "view": "Quick scan", "url": "https://github.com/facebookresearch/segment-anything"}, {"id": 195, "cat": "Data, Maps & Browser Infrastructure", "name": "FAISS", "score": 8, "desc": "Fast similarity search across billions of embeddings.", "note": "", "view": "Quick scan", "url": "https://github.com/facebookresearch/faiss"}, {"id": 196, "cat": "Video, Audio & Imaging", "name": "DINOv2", "score": 8, "desc": "Strong self-supervised image embeddings.", "note": "", "view": "Quick scan", "url": "https://github.com/facebookresearch/dinov2"}, {"id": 197, "cat": "Video, Audio & Imaging", "name": "Detectron2", "score": 7, "desc": "Object detection and segmentation framework.", "note": "", "view": "Quick scan", "url": "https://github.com/facebookresearch/detectron2"}, {"id": 198, "cat": "Video, Audio & Imaging", "name": "AudioCraft", "score": 7, "desc": "Music and audio generation.", "note": "", "view": "Quick scan", "url": "https://github.com/facebookresearch/audiocraft"}, {"id": 199, "cat": "Data, Maps & Browser Infrastructure", "name": "Prophet", "score": 8, "desc": "Time-series forecasting with seasonality.", "note": "", "view": "Quick scan", "url": "https://github.com/meta/prophet"}, {"id": 200, "cat": "Security & Systems Administration", "name": "Infer", "score": 8, "desc": "Static bug analysis for Java, C/C++, and Objective-C.", "note": "", "view": "Quick scan", "url": "https://github.com/meta/infer"}, {"id": 201, "cat": "Video, Audio & Imaging", "name": "Zstandard", "score": 9, "desc": "Very fast compression algorithm.", "note": "", "view": "Quick scan", "url": "https://github.com/meta/zstd"}, {"id": 202, "cat": "PDF, Documents & Visual Tools", "name": "Lexical", "score": 8, "desc": "Extensible browser text editor framework.", "note": "", "view": "Quick scan", "url": "https://github.com/meta/lexical"}, {"id": 203, "cat": "AI & Developer Agents", "name": "Transformers", "score": 9, "desc": "Unified runtime framework for thousands of text, vision, audio, and multimodal models.", "note": "", "view": "Quick scan", "url": "https://github.com/huggingface/transformers"}, {"id": 204, "cat": "AI & Developer Agents", "name": "Transformers.js", "score": 9, "desc": "Runs ML models directly in the browser.", "note": "", "view": "Quick scan", "url": "https://github.com/huggingface/transformers.js"}, {"id": 205, "cat": "AI & Developer Agents", "name": "Diffusers", "score": 8, "desc": "Diffusion models for image, video, and audio.", "note": "", "view": "Quick scan", "url": "https://github.com/huggingface/diffusers"}, {"id": 206, "cat": "Data, Maps & Browser Infrastructure", "name": "Datasets", "score": 8, "desc": "Loading and processing large datasets.", "note": "", "view": "Quick scan", "url": "https://github.com/huggingface/datasets"}, {"id": 207, "cat": "AI & Developer Agents", "name": "Tokenizers", "score": 8, "desc": "Ultra-fast tokenization library.", "note": "", "view": "Quick scan", "url": "https://github.com/huggingface/tokenizers"}, {"id": 208, "cat": "AI & Developer Agents", "name": "Safetensors", "score": 9, "desc": "Safe and fast storage format for model weights.", "note": "", "view": "Quick scan", "url": "https://github.com/safetensors/safetensors"}, {"id": 209, "cat": "AI & Developer Agents", "name": "PEFT", "score": 8, "desc": "Low-cost fine-tuning methods such as LoRA.", "note": "", "view": "Quick scan", "url": "https://github.com/huggingface/peft"}, {"id": 210, "cat": "AI & Developer Agents", "name": "Candle", "score": 8, "desc": "Lightweight ML inference in Rust.", "note": "", "view": "Quick scan", "url": "https://github.com/huggingface/candle"}, {"id": 211, "cat": "AI & Developer Agents", "name": "Smolagents", "score": 8, "desc": "Minimal, code-centric AI agent framework.", "note": "", "view": "Quick scan", "url": "https://github.com/huggingface/smolagents"}, {"id": 212, "cat": "AI & Developer Agents", "name": "LeRobot", "score": 6, "desc": "Robotics models, datasets, and training systems.", "note": "", "view": "Quick scan", "url": "https://github.com/huggingface/lerobot"}, {"id": 213, "cat": "Science & Computational Chemistry", "name": "AlphaFold", "score": 7, "desc": "Protein structure prediction.", "note": "", "view": "Quick scan", "url": "https://github.com/google-deepmind/alphafold"}, {"id": 214, "cat": "Science & Computational Chemistry", "name": "AlphaFold 3", "score": 7, "desc": "Research software for predicting biomolecular complex structures; review usage terms separately.", "note": "", "view": "Quick scan", "url": "https://github.com/google-deepmind/alphafold3"}, {"id": 215, "cat": "Science & Computational Chemistry", "name": "MuJoCo", "score": 8, "desc": "Physics simulator with contact and joint dynamics.", "note": "", "view": "Quick scan", "url": "https://github.com/google-deepmind/mujoco"}, {"id": 216, "cat": "AI & Developer Agents", "name": "OpenSpiel", "score": 6, "desc": "Game theory, multi-agent RL, and planning.", "note": "", "view": "Quick scan", "url": "https://github.com/google-deepmind/open_spiel"}, {"id": 217, "cat": "AI & Developer Agents", "name": "Graph Nets", "score": 6, "desc": "Graph neural network building blocks.", "note": "", "view": "Quick scan", "url": "https://github.com/google-deepmind/graph_nets"}, {"id": 218, "cat": "Science & Computational Chemistry", "name": "AlphaGeometry", "score": 6, "desc": "AI system for solving geometry problems.", "note": "", "view": "Quick scan", "url": "https://github.com/google-deepmind/alphageometry"}, {"id": 219, "cat": "Science & Computational Chemistry", "name": "WeatherNext", "score": 6, "desc": "Machine learning research for weather forecasting.", "note": "", "view": "Quick scan", "url": "https://github.com/google-deepmind/weathernext"}, {"id": 220, "cat": "AI & Developer Agents", "name": "Acme", "score": 6, "desc": "Reinforcement learning research framework.", "note": "", "view": "Quick scan", "url": "https://github.com/google-deepmind/acme"}, {"id": 221, "cat": "AI & Developer Agents", "name": "Dopamine", "score": 6, "desc": "Rapid RL experimentation framework.", "note": "", "view": "Quick scan", "url": "https://github.com/google/dopamine"}, {"id": 222, "cat": "PDF, Documents & Visual Tools", "name": "Apache Tika", "score": 9, "desc": "Extracts text and metadata from over a thousand file types.", "note": "", "view": "Quick scan", "url": "https://github.com/apache/tika"}, {"id": 223, "cat": "PDF, Documents & Visual Tools", "name": "PDFBox", "score": 8, "desc": "PDF creation, editing, text extraction, and signing.", "note": "", "view": "Quick scan", "url": "https://github.com/apache/pdfbox"}, {"id": 224, "cat": "PDF, Documents & Visual Tools", "name": "Apache POI", "score": 8, "desc": "Processing Word, Excel, and PowerPoint files.", "note": "", "view": "Quick scan", "url": "https://github.com/apache/poi"}, {"id": 225, "cat": "Data, Maps & Browser Infrastructure", "name": "Apache ECharts", "score": 9, "desc": "Interactive charts in the browser.", "note": "", "view": "Quick scan", "url": "https://github.com/apache/echarts"}, {"id": 226, "cat": "Data, Maps & Browser Infrastructure", "name": "Apache Superset", "score": 8, "desc": "Data exploration and dashboard platform.", "note": "", "view": "Quick scan", "url": "https://github.com/apache/superset"}, {"id": 227, "cat": "Data, Maps & Browser Infrastructure", "name": "Apache Arrow", "score": 9, "desc": "Fast processing of large columnar data tables.", "note": "", "view": "Quick scan", "url": "https://github.com/apache/arrow"}, {"id": 228, "cat": "Data, Maps & Browser Infrastructure", "name": "Apache Parquet", "score": 8, "desc": "Columnar analytical data file format.", "note": "", "view": "Quick scan", "url": "https://github.com/apache/parquet-format"}, {"id": 229, "cat": "PDF, Documents & Visual Tools", "name": "Apache OpenNLP", "score": 7, "desc": "Text processing and natural language processing.", "note": "", "view": "Quick scan", "url": "https://github.com/apache/opennlp"}, {"id": 230, "cat": "Data, Maps & Browser Infrastructure", "name": "Apache Jena", "score": 7, "desc": "RDF, semantic web, and knowledge graphs.", "note": "", "view": "Quick scan", "url": "https://github.com/apache/jena"}, {"id": 231, "cat": "Data, Maps & Browser Infrastructure", "name": "Apache Airflow", "score": 8, "desc": "Data and compute workflow orchestration.", "note": "", "view": "Quick scan", "url": "https://github.com/apache/airflow"}, {"id": 232, "cat": "PDF, Documents & Visual Tools", "name": "PDF.js", "score": 9, "desc": "Viewing PDFs and reading their text layer in the browser.", "note": "", "view": "Quick scan", "url": "https://github.com/mozilla/pdf.js"}, {"id": 233, "cat": "PDF, Documents & Visual Tools", "name": "Readability", "score": 9, "desc": "Extracts the main article from web pages while stripping ads and menu clutter.", "note": "", "view": "Quick scan", "url": "https://github.com/mozilla/readability"}, {"id": 234, "cat": "Video, Audio & Imaging", "name": "mozjpeg", "score": 8, "desc": "More efficient JPEG compression.", "note": "", "view": "Quick scan", "url": "https://github.com/mozilla/mozjpeg"}, {"id": 235, "cat": "AI & Developer Agents", "name": "sccache", "score": 7, "desc": "Speeds up C/C++/Rust builds with shared caching.", "note": "", "view": "Quick scan", "url": "https://github.com/mozilla/sccache"}, {"id": 236, "cat": "Publishing, SEO & Product Infrastructure", "name": "Nunjucks", "score": 8, "desc": "Jinja-like templating engine for JavaScript.", "note": "", "view": "Quick scan", "url": "https://github.com/mozilla/nunjucks"}, {"id": 237, "cat": "Data, Maps & Browser Infrastructure", "name": "UniFFI", "score": 7, "desc": "Generates multi-language bindings for Rust libraries.", "note": "", "view": "Quick scan", "url": "https://github.com/mozilla/uniffi-rs"}, {"id": 238, "cat": "Video, Audio & Imaging", "name": "Netflix VMAF", "score": 9, "desc": "Measures perceptual quality of compressed video, approximating human visual perception rather than raw pixel differences.", "note": "", "view": "Quick scan", "url": "https://github.com/Netflix/vmaf"}, {"id": 239, "cat": "Data, Maps & Browser Infrastructure", "name": "Metaflow", "score": 8, "desc": "ML and data science workflow orchestration.", "note": "", "view": "Quick scan", "url": "https://github.com/Netflix/metaflow"}, {"id": 240, "cat": "Security & Systems Administration", "name": "Chaos Monkey", "score": 6, "desc": "Intentionally breaks system components to test resilience.", "note": "", "view": "Quick scan", "url": "https://github.com/Netflix/chaosmonkey"}, {"id": 241, "cat": "Security & Systems Administration", "name": "Zuul", "score": 6, "desc": "API gateway.", "note": "", "view": "Quick scan", "url": "https://github.com/Netflix/zuul"}, {"id": 242, "cat": "Security & Systems Administration", "name": "Polly.js", "score": 6, "desc": "Records and replays HTTP requests.", "note": "", "view": "Quick scan", "url": "https://github.com/Netflix/pollyjs"}, {"id": 243, "cat": "Data, Maps & Browser Infrastructure", "name": "H3", "score": 9, "desc": "Hierarchical hexagonal geospatial indexing system.", "note": "", "view": "Quick scan", "url": "https://github.com/uber/h3"}, {"id": 244, "cat": "Data, Maps & Browser Infrastructure", "name": "deck.gl", "score": 8, "desc": "WebGL-powered visualization of large geospatial datasets.", "note": "", "view": "Quick scan", "url": "https://github.com/visgl/deck.gl"}, {"id": 245, "cat": "Data, Maps & Browser Infrastructure", "name": "kepler.gl", "score": 8, "desc": "Mapping application for large-scale geospatial data.", "note": "", "view": "Quick scan", "url": "https://github.com/keplergl/kepler.gl"}, {"id": 246, "cat": "Data, Maps & Browser Infrastructure", "name": "Jaeger", "score": 8, "desc": "Distributed systems tracing.", "note": "", "view": "Quick scan", "url": "https://github.com/jaegertracing/jaeger"}, {"id": 247, "cat": "Data, Maps & Browser Infrastructure", "name": "Cadence", "score": 7, "desc": "Long-running, fault-tolerant workflow orchestration.", "note": "", "view": "Quick scan", "url": "https://github.com/cadence-workflow/cadence"}, {"id": 248, "cat": "Data, Maps & Browser Infrastructure", "name": "Ludwig", "score": 7, "desc": "Configuration-driven model training system.", "note": "", "view": "Quick scan", "url": "https://github.com/ludwig-ai/ludwig"}, {"id": 249, "cat": "Video, Audio & Imaging", "name": "Lottie Web", "score": 8, "desc": "Plays After Effects animations on the web.", "note": "", "view": "Quick scan", "url": "https://github.com/airbnb/lottie-web"}, {"id": 250, "cat": "Data, Maps & Browser Infrastructure", "name": "Visx", "score": 7, "desc": "React-based data visualization components.", "note": "", "view": "Quick scan", "url": "https://github.com/airbnb/visx"}, {"id": 251, "cat": "Publishing, SEO & Product Infrastructure", "name": "JavaScript Style Guide", "score": 8, "desc": "Code quality and style guide.", "note": "", "view": "Quick scan", "url": "https://github.com/airbnb/javascript"}, {"id": 252, "cat": "PDF, Documents & Visual Tools", "name": "Knowledge Repo", "score": 7, "desc": "System for sharing data science analyses.", "note": "", "view": "Quick scan", "url": "https://github.com/airbnb/knowledge-repo"}, {"id": 253, "cat": "AI & Developer Agents", "name": "ts-migrate", "score": 7, "desc": "Migrates JavaScript projects to TypeScript.", "note": "", "view": "Quick scan", "url": "https://github.com/airbnb/ts-migrate"}, {"id": 254, "cat": "Video, Audio & Imaging", "name": "Whisper", "score": 9, "desc": "Multilingual speech-to-text transcription.", "note": "", "view": "Quick scan", "url": "https://github.com/openai/whisper"}, {"id": 255, "cat": "Video, Audio & Imaging", "name": "CLIP", "score": 7, "desc": "Text–image and image–image similarity.", "note": "", "view": "Quick scan", "url": "https://github.com/openai/CLIP"}, {"id": 256, "cat": "AI & Developer Agents", "name": "tiktoken", "score": 9, "desc": "Fast token counting and encoding.", "note": "", "view": "Quick scan", "url": "https://github.com/openai/tiktoken"}, {"id": 257, "cat": "AI & Developer Agents", "name": "Evals", "score": 8, "desc": "Evaluation framework for AI systems.", "note": "", "view": "Quick scan", "url": "https://github.com/openai/evals"}, {"id": 258, "cat": "AI & Developer Agents", "name": "Triton", "score": 7, "desc": "GPU kernel development language and compiler.", "note": "", "view": "Quick scan", "url": "https://github.com/triton-lang/triton"}, {"id": 259, "cat": "Data, Maps & Browser Infrastructure", "name": "Spinning Up", "score": 7, "desc": "Reinforcement learning educational resource.", "note": "", "view": "Quick scan", "url": "https://github.com/openai/spinningup"}, {"id": 260, "cat": "Data, Maps & Browser Infrastructure", "name": "Gym", "score": 6, "desc": "Legacy core repository for RL environments; the active ecosystem has moved to Farama/Gymnasium.", "note": "", "view": "Quick scan", "url": "https://github.com/openai/gym"}, {"id": 261, "cat": "AI & Developer Agents", "name": "Skills", "score": 7, "desc": "Skill catalog for Codex.", "note": "", "view": "Quick scan", "url": "https://github.com/openai/skills"}, {"id": 262, "cat": "Security & Systems Administration", "name": "OWASP ZAP", "score": 8, "desc": "Web application security scanner.", "note": "", "view": "Quick scan", "url": "https://github.com/zaproxy/zaproxy"}, {"id": 263, "cat": "Security & Systems Administration", "name": "Dependency-Check", "score": 8, "desc": "Detects CVEs in project dependencies.", "note": "", "view": "Quick scan", "url": "https://github.com/dependency-check/DependencyCheck"}, {"id": 264, "cat": "Security & Systems Administration", "name": "Dependency-Track", "score": 8, "desc": "SBOM and software supply-chain risk analysis.", "note": "", "view": "Quick scan", "url": "https://github.com/DependencyTrack/dependency-track"}, {"id": 265, "cat": "Security & Systems Administration", "name": "Amass", "score": 6, "desc": "Attack surface mapping and domain asset discovery.", "note": "", "view": "Quick scan", "url": "https://github.com/owasp-amass/amass"}, {"id": 266, "cat": "Security & Systems Administration", "name": "Juice Shop", "score": 7, "desc": "Intentionally insecure web app for security training.", "note": "", "view": "Quick scan", "url": "https://github.com/juice-shop/juice-shop"}, {"id": 267, "cat": "Security & Systems Administration", "name": "Cheat Sheet Series", "score": 9, "desc": "Secure development reference guides.", "note": "", "view": "Quick scan", "url": "https://github.com/OWASP/CheatSheetSeries"}, {"id": 268, "cat": "Security & Systems Administration", "name": "Web Security Testing Guide", "score": 8, "desc": "Web penetration testing methodology.", "note": "", "view": "Quick scan", "url": "https://github.com/OWASP/wstg"}, {"id": 269, "cat": "Science & Computational Chemistry", "name": "RDKit", "score": 9, "desc": "Cheminformatics, descriptors, fingerprints, and substructure search.", "note": "", "view": "Quick scan", "url": "https://github.com/rdkit/rdkit"}, {"id": 270, "cat": "Science & Computational Chemistry", "name": "OpenMM", "score": 9, "desc": "GPU-accelerated molecular dynamics.", "note": "", "view": "Quick scan", "url": "https://github.com/openmm/openmm"}, {"id": 271, "cat": "Science & Computational Chemistry", "name": "Open Babel", "score": 9, "desc": "Chemical file format conversion.", "note": "", "view": "Quick scan", "url": "https://github.com/openbabel/openbabel"}, {"id": 272, "cat": "Science & Computational Chemistry", "name": "ASE", "score": 8, "desc": "Atomistic simulation environment and interface.", "note": "", "view": "Quick scan", "url": "https://gitlab.com/ase/ase"}, {"id": 273, "cat": "Science & Computational Chemistry", "name": "PySCF", "score": 8, "desc": "Ab initio quantum chemistry.", "note": "", "view": "Quick scan", "url": "https://github.com/pyscf/pyscf"}, {"id": 274, "cat": "Science & Computational Chemistry", "name": "Psi4", "score": 8, "desc": "Electronic structure calculations.", "note": "", "view": "Quick scan", "url": "https://github.com/psi4/psi4"}, {"id": 275, "cat": "Science & Computational Chemistry", "name": "DeepChem", "score": 7, "desc": "Machine learning for chemistry and biology.", "note": "", "view": "Quick scan", "url": "https://github.com/deepchem/deepchem"}, {"id": 276, "cat": "Science & Computational Chemistry", "name": "MDAnalysis", "score": 8, "desc": "MD trajectory analysis.", "note": "", "view": "Quick scan", "url": "https://github.com/MDAnalysis/mdanalysis"}, {"id": 277, "cat": "Science & Computational Chemistry", "name": "PLUMED", "score": 8, "desc": "Enhanced sampling and collective variables.", "note": "", "view": "Quick scan", "url": "https://github.com/plumed/plumed2"}, {"id": 278, "cat": "Science & Computational Chemistry", "name": "LAMMPS", "score": 9, "desc": "Large-scale atomistic molecular dynamics.", "note": "", "view": "Quick scan", "url": "https://github.com/lammps/lammps"}, {"id": 279, "cat": "Science & Computational Chemistry", "name": "GROMACS", "score": 9, "desc": "High-performance biomolecular molecular dynamics.", "note": "", "view": "Quick scan", "url": "https://gitlab.com/gromacs/gromacs"}, {"id": 280, "cat": "Science & Computational Chemistry", "name": "pymatgen", "score": 8, "desc": "Materials and crystal structure analysis.", "note": "", "view": "Quick scan", "url": "https://github.com/materialsproject/pymatgen"}, {"id": 281, "cat": "Science & Computational Chemistry", "name": "OpenFF Toolkit", "score": 8, "desc": "Modern force-field parameterization.", "note": "", "view": "Quick scan", "url": "https://github.com/openforcefield/openff-toolkit"}];
+
+    const state = {
+      search: '',
+      category: 'all',
+      score: 'all',
+      view: 'all',
+      onlyNotes: false,
+      sortKey: 'score',
+      sortDir: 'desc',
+      compact: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function initTheme() {
+      const saved = localStorage.getItem('os_table_theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      applyTheme(saved || (prefersLight ? 'light' : 'dark'));
+    }
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('os_table_theme', theme);
+      $('btnTheme').textContent = theme === 'dark' ? '☀ Light' : '☾ Dark';
+    }
+    $('btnTheme').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function norm(str) {
+      return String(str).toLowerCase();
+    }
+
+    function highlightText(rawText, terms) {
+      const safe = escapeHtml(rawText);
+      if (!terms || terms.length === 0) return safe;
+      const pattern = terms.map(escapeRegExp).filter(Boolean).join('|');
+      if (!pattern) return safe;
+      const re = new RegExp(`(${pattern})`, 'gi');
+      return safe.replace(re, '<mark>$1</mark>');
+    }
+
+    function formatNote(note, terms) {
+      if (!note) return '—';
+      const parts = String(note).split(/(https?:\/\/[^\s]+)/g);
+      return parts.map((part) => {
+        if (/^https?:\/\//.test(part)) {
+          const clean = part.replace(/[.,;)]+$/, '');
+          const trail = part.slice(clean.length);
+          return `<a href="${escapeHtml(clean)}" target="_blank" rel="noopener noreferrer">${escapeHtml(clean)}</a>${escapeHtml(trail)}`;
+        }
+        return highlightText(part, terms);
+      }).join('');
+    }
+
+    function getHostLabel(url) {
+      try {
+        const u = new URL(url);
+        const h = u.hostname.replace(/^www\./, '');
+        if (h === 'github.com') {
+          const parts = u.pathname.split('/').filter(Boolean);
+          return parts.length >= 2 ? `${parts[0]}/${parts[1]}` : 'github.com';
+        }
+        return h + u.pathname.replace(/\/$/, '');
+      } catch {
+        return 'source';
+      }
+    }
+
+    function getScoreClass(score) {
+      if (score >= 9) return 'score-9';
+      if (score === 8) return 'score-8';
+      if (score === 7) return 'score-7';
+      return 'score-low';
+    }
+
+    function buildCategoryPills() {
+      const counts = new Map();
+      for (const p of PROJECTS) {
+        counts.set(p.cat, (counts.get(p.cat) || 0) + 1);
+      }
+      const wrap = $('catPills');
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'pill active';
+      allBtn.dataset.cat = 'all';
+      allBtn.innerHTML = `All <span class="pill-count">${PROJECTS.length}</span>`;
+      wrap.appendChild(allBtn);
+
+      for (const [cat, count] of counts.entries()) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill';
+        btn.dataset.cat = cat;
+        btn.innerHTML = `${escapeHtml(cat)} <span class="pill-count">${count}</span>`;
+        wrap.appendChild(btn);
+      }
+
+      wrap.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pill');
+        if (!btn) return;
+        state.category = btn.dataset.cat;
+        updatePillActive();
+        render();
+      });
+    }
+
+    function updatePillActive() {
+      document.querySelectorAll('#catPills .pill').forEach((el) => {
+        el.classList.toggle('active', el.dataset.cat === state.category);
+      });
+    }
+
+    function getSearchTerms() {
+      const q = state.search.trim();
+      if (!q) return [];
+      return q.split(/\s+/).filter(Boolean);
+    }
+
+    function getFiltered() {
+      const rawTerms = getSearchTerms();
+      const normTerms = rawTerms.map(norm);
+
+      let list = PROJECTS.filter((p) => {
+        if (state.category !== 'all' && p.cat !== state.category) return false;
+        if (state.view !== 'all' && p.view !== state.view) return false;
+        if (state.onlyNotes && !p.note) return false;
+
+        if (state.score === '9' && p.score !== 9) return false;
+        if (state.score === '8' && p.score < 8) return false;
+        if (state.score === '7' && p.score < 7) return false;
+        if (state.score === '6down' && p.score > 6) return false;
+
+        if (normTerms.length > 0) {
+          const hay = norm(`${p.name} ${p.cat} ${p.desc} ${p.note} ${p.url}`);
+          for (const t of normTerms) {
+            if (!hay.includes(t)) return false;
+          }
+        }
+        return true;
+      });
+
+      const dir = state.sortDir === 'asc' ? 1 : -1;
+      list.sort((a, b) => {
+        if (state.sortKey === 'score') return (a.score - b.score) * dir || a.name.localeCompare(b.name, 'en');
+        if (state.sortKey === 'name') return a.name.localeCompare(b.name, 'en') * dir;
+        if (state.sortKey === 'cat') return a.cat.localeCompare(b.cat, 'en') * dir || (b.score - a.score) || a.name.localeCompare(b.name, 'en');
+        if (state.sortKey === 'view') return a.view.localeCompare(b.view, 'en') * dir || (b.score - a.score) || a.name.localeCompare(b.name, 'en');
+        return 0;
+      });
+
+      return list;
+    }
+
+    function isFiltered() {
+      return (
+        state.search.trim() !== '' ||
+        state.category !== 'all' ||
+        state.score !== 'all' ||
+        state.view !== 'all' ||
+        state.onlyNotes
+      );
+    }
+
+    function syncSortSelect() {
+      const val = `${state.sortKey}:${state.sortDir}`;
+      const sel = $('sortSelect');
+      const exists = Array.from(sel.options).some((o) => o.value === val);
+      if (exists) sel.value = val;
+    }
+
+    function toggleColumnSort(key) {
+      if (state.sortKey === key) {
+        state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        state.sortKey = key;
+        state.sortDir = key === 'score' ? 'desc' : 'asc';
+      }
+      syncSortSelect();
+      render();
+    }
+
+    function sortArrowHtml(key) {
+      if (state.sortKey !== key) return '<span class="sort-arrow">⇅</span>';
+      return `<span class="sort-arrow">${state.sortDir === 'asc' ? '▲' : '▼'}</span>`;
+    }
+
+    function render() {
+      const list = getFiltered();
+      const terms = getSearchTerms();
+      const area = $('resultsArea');
+
+      $('statTotal').textContent = list.length;
+      const reviewCount = list.filter((p) => p.view === 'Review / comparison').length;
+      $('statReview').textContent = reviewCount;
+      const avg = list.length ? (list.reduce((s, p) => s + p.score, 0) / list.length).toFixed(1) : '0.0';
+      $('statAvg').textContent = avg;
+
+      $('resultMeta').innerHTML = `Showing <strong>${list.length}</strong> of ${PROJECTS.length} projects`;
+      $('btnReset').style.display = isFiltered() ? 'inline-flex' : 'none';
+
+      if (list.length === 0) {
+        area.innerHTML = `
+          <div class="empty-state">
+            <h3>No matching projects found</h3>
+            <p>Try shortening your search query or resetting active filters.</p>
+            <button class="btn btn-primary" type="button" id="emptyReset">Show All Projects</button>
+          </div>
+        `;
+        $('emptyReset').addEventListener('click', resetFilters);
+        return;
+      }
+
+      const rows = list.map((p, idx) => {
+        const isReview = p.view === 'Review / comparison';
+        return `
+          <tr>
+            <td class="col-idx">${idx + 1}</td>
+            <td class="col-name">
+              <a class="proj-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+                <span>${highlightText(p.name, terms)}</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+              <div class="host-sub" title="${escapeHtml(p.url)}">${escapeHtml(getHostLabel(p.url))}</div>
+            </td>
+            <td class="col-score">
+              <span class="score-badge ${getScoreClass(p.score)}">${p.score}/10</span>
+            </td>
+            <td class="col-cat">
+              <span class="cat-chip" data-filter-cat="${escapeHtml(p.cat)}" title="Filter by this category">${escapeHtml(p.cat)}</span>
+            </td>
+            <td class="col-desc">${highlightText(p.desc, terms)}</td>
+            <td class="col-note">${formatNote(p.note, terms)}</td>
+            <td class="col-view">
+              <span class="tag ${isReview ? 'tag-review' : 'tag-scan'}">${escapeHtml(p.view)}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      area.innerHTML = `
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="${state.compact ? 'compact' : ''}">
+              <thead>
+                <tr>
+                  <th class="col-idx">#</th>
+                  <th class="sortable ${state.sortKey === 'name' ? 'sort-active' : ''}" data-sort="name">Project ${sortArrowHtml('name')}</th>
+                  <th class="sortable col-score ${state.sortKey === 'score' ? 'sort-active' : ''}" data-sort="score">Score ${sortArrowHtml('score')}</th>
+                  <th class="sortable ${state.sortKey === 'cat' ? 'sort-active' : ''}" data-sort="cat">Category ${sortArrowHtml('cat')}</th>
+                  <th>What it does</th>
+                  <th>Practical note</th>
+                  <th class="sortable ${state.sortKey === 'view' ? 'sort-active' : ''}" data-sort="view">Perspective ${sortArrowHtml('view')}</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      area.querySelectorAll('th.sortable').forEach((th) => {
+        th.addEventListener('click', () => toggleColumnSort(th.dataset.sort));
+      });
+
+      area.querySelectorAll('.cat-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const cat = chip.dataset.filterCat;
+          state.category = state.category === cat ? 'all' : cat;
+          updatePillActive();
+          render();
+        });
+      });
+    }
+
+    function resetFilters() {
+      state.search = '';
+      state.category = 'all';
+      state.score = 'all';
+      state.view = 'all';
+      state.onlyNotes = false;
+      $('searchInput').value = '';
+      $('scoreFilter').value = 'all';
+      $('viewFilter').value = 'all';
+      $('onlyNotes').checked = false;
+      updatePillActive();
+      render();
+    }
+
+    function exportCsv() {
+      const list = getFiltered();
+      const headers = ['Category', 'Project', 'Score (10)', 'Description', 'Practical Note', 'Perspective', 'Source'];
+      const esc = (v) => `"${String(v).replace(/"/g, '""')}"`;
+      const lines = [headers.map(esc).join(',')];
+      for (const p of list) {
+        lines.push([p.cat, p.name, p.score, p.desc, p.note, p.view, p.url].map(esc).join(','));
+      }
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = isFiltered() ? 'projects_table_filtered.csv' : 'projects_table.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function openModal(id) { $(id).classList.add('open'); }
+    function closeModal(id) { $(id).classList.remove('open'); }
+
+    $('searchInput').addEventListener('input', (e) => { state.search = e.target.value; render(); });
+    $('scoreFilter').addEventListener('change', (e) => { state.score = e.target.value; render(); });
+    $('viewFilter').addEventListener('change', (e) => { state.view = e.target.value; render(); });
+    $('sortSelect').addEventListener('change', (e) => {
+      const [key, dir] = e.target.value.split(':');
+      state.sortKey = key;
+      state.sortDir = dir;
+      render();
+    });
+    $('onlyNotes').addEventListener('change', (e) => { state.onlyNotes = e.target.checked; render(); });
+    $('btnReset').addEventListener('click', resetFilters);
+    $('btnCsv').addEventListener('click', exportCsv);
+
+    $('densityNormal').addEventListener('click', () => {
+      state.compact = false;
+      $('densityNormal').classList.add('active');
+      $('densityCompact').classList.remove('active');
+      render();
+    });
+    $('densityCompact').addEventListener('click', () => {
+      state.compact = true;
+      $('densityCompact').classList.add('active');
+      $('densityNormal').classList.remove('active');
+      render();
+    });
+
+    $('btnContrib').addEventListener('click', () => openModal('modalContrib'));
+    $('btnContribFooter').addEventListener('click', () => openModal('modalContrib'));
+    $('btnScope').addEventListener('click', () => openModal('modalScope'));
+
+    document.querySelectorAll('.modal-close').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll('.modal-backdrop').forEach((bg) => {
+      bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== $('searchInput') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        $('searchInput').focus();
+      } else if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+      }
+    });
+
+    initTheme();
+    buildCategoryPills();
+    render();
+  </script>
+</body>
+</html>

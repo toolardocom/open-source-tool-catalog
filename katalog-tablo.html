@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Açık Kaynak Araç Kataloğu (Tablo Görünümü) — 281 Proje</title>
+  <meta name="description" content="Yapay zekâ, medya, belge işleme, veri/harita, hesaplamalı kimya, yayıncılık ve güvenlik alanlarında puanlanmış 281 açık kaynak projenin sıralanabilir ve aranabilir tablo kataloğu." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-elev: #111827;
+      --bg-card: #131c2e;
+      --bg-row-alt: rgba(255, 255, 255, 0.018);
+      --bg-hover: #1a263e;
+      --border: #23304a;
+      --border-strong: #334569;
+      --text: #e6edf7;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.35);
+      --green: #34d399;
+      --green-bg: rgba(52, 211, 153, 0.14);
+      --blue: #60a5fa;
+      --blue-bg: rgba(96, 165, 250, 0.14);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.14);
+      --slate: #94a3b8;
+      --slate-bg: rgba(148, 163, 184, 0.14);
+      --mark-bg: rgba(251, 191, 36, 0.28);
+      --mark-text: #fef08a;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+      --radius: 12px;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6fa;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-row-alt: #f8fafc;
+      --bg-hover: #eef6ff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-soft: #334155;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-border: rgba(2, 132, 199, 0.32);
+      --green: #059669;
+      --green-bg: rgba(5, 150, 105, 0.12);
+      --blue: #2563eb;
+      --blue-bg: rgba(37, 99, 235, 0.11);
+      --amber: #b45309;
+      --amber-bg: rgba(217, 119, 6, 0.12);
+      --slate: #475569;
+      --slate-bg: rgba(71, 85, 105, 0.11);
+      --mark-bg: #fef08a;
+      --mark-text: #0f172a;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    mark {
+      background: var(--mark-bg);
+      color: var(--mark-text);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-weight: 800;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.1rem;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-soft);
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+      color: #0b0f17;
+      border-color: var(--accent);
+    }
+
+    /* Compact Intro + Stats */
+    .intro {
+      padding: 20px 0 14px;
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .intro h2 {
+      margin: 0 0 6px;
+      font-size: 1.42rem;
+      letter-spacing: -0.02em;
+    }
+    .intro-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 78ch;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+    }
+    .stat-val {
+      font-size: 1.3rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      line-height: 1.15;
+    }
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Controls */
+    .controls {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 38px 9px 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.91rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+    .kbd-hint {
+      position: absolute;
+      right: 10px;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      pointer-events: none;
+    }
+    select.control-select {
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+    }
+    select.control-select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Category Pills */
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 11px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-soft);
+      font-size: 0.79rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .pill-count {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      opacity: 0.8;
+    }
+
+    /* Sub-filters bar */
+    .sub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .sub-left, .sub-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text-soft);
+      user-select: none;
+    }
+    .check-label input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+    .seg-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .seg-toggle button {
+      border: none;
+      background: var(--bg);
+      color: var(--text-muted);
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .seg-toggle button.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .result-meta {
+      color: var(--text-muted);
+      font-size: 0.83rem;
+    }
+    .result-meta strong {
+      color: var(--text);
+      font-family: var(--font-mono);
+    }
+
+    /* Table */
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+    .table-scroll {
+      overflow-x: auto;
+      max-height: 76vh;
+      overflow-y: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.87rem;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 12px 13px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+      user-select: none;
+    }
+    thead th.sortable {
+      cursor: pointer;
+      transition: color 0.15s, background 0.15s;
+    }
+    thead th.sortable:hover {
+      color: var(--text);
+      background: var(--bg-hover);
+    }
+    thead th.sort-active {
+      color: var(--accent);
+    }
+    .sort-arrow {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 0.7rem;
+      opacity: 0.45;
+    }
+    thead th.sort-active .sort-arrow {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    tbody td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.compact tbody td {
+      padding: 7px 11px;
+      font-size: 0.82rem;
+    }
+    tbody tr:nth-child(even) {
+      background: var(--bg-row-alt);
+    }
+    tbody tr:hover {
+      background: var(--bg-hover);
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-idx {
+      width: 44px;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .col-name {
+      min-width: 185px;
+      max-width: 240px;
+    }
+    .proj-link {
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      word-break: break-word;
+    }
+    .proj-link:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .proj-link svg {
+      width: 13px;
+      height: 13px;
+      opacity: 0.55;
+      flex-shrink: 0;
+    }
+    .host-sub {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    .col-score {
+      width: 82px;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .score-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+    }
+    .score-9 { color: var(--green); background: var(--green-bg); border-color: rgba(52, 211, 153, 0.28); }
+    .score-8 { color: var(--blue); background: var(--blue-bg); border-color: rgba(96, 165, 250, 0.28); }
+    .score-7 { color: var(--amber); background: var(--amber-bg); border-color: rgba(251, 191, 36, 0.28); }
+    .score-low { color: var(--slate); background: var(--slate-bg); border-color: rgba(148, 163, 184, 0.28); }
+
+    .col-cat {
+      min-width: 155px;
+      max-width: 200px;
+    }
+    .cat-chip {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .cat-chip:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .col-desc {
+      min-width: 260px;
+      color: var(--text-soft);
+    }
+    .col-note {
+      min-width: 230px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .col-view {
+      white-space: nowrap;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+    .tag-review {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tag-scan {
+      background: var(--slate-bg);
+      color: var(--text-muted);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      margin-bottom: 40px;
+    }
+    .empty-state h3 { margin: 0 0 6px; }
+    .empty-state p { margin: 0 0 16px; color: var(--text-muted); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-elev);
+      padding: 26px 0 34px;
+      color: var(--text-muted);
+      font-size: 0.83rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+    }
+    footer h4 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 0.91rem;
+    }
+    footer p { margin: 0 0 8px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      backdrop-filter: blur(4px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 { margin: 0; font-size: 1.15rem; }
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
+    }
+    .modal-close:hover { color: var(--text); border-color: var(--border-strong); }
+    .modal ol, .modal ul { padding-left: 20px; color: var(--text-soft); }
+    .modal li { margin-bottom: 8px; }
+    .modal p { color: var(--text-soft); font-size: 0.91rem; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .intro-grid, .footer-grid { grid-template-columns: 1fr; }
+      .search-row { grid-template-columns: 1fr 1fr; }
+      .search-wrap { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .search-row { grid-template-columns: 1fr; }
+      .stat-val { font-size: 1.1rem; }
+      .table-scroll { max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo">AK</div>
+        <div>
+          <h1>Açık Kaynak Araç Kataloğu</h1>
+          <p>Sıralanabilir tablo görünümü · 8 kategoride 281 proje</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="btnScope" type="button">Kapsam &amp; Metodoloji</button>
+        <button class="btn btn-primary" id="btnContrib" type="button">+ Katkı Rehberi</button>
+        <button class="btn" id="btnCsv" type="button" title="Aktif filtredeki tabloyu CSV olarak indir">CSV İndir</button>
+        <button class="btn" id="btnTheme" type="button" aria-label="Tema değiştir">Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div class="intro-grid">
+        <div>
+          <h2>Puan sırasına göre aranabilir açık kaynak tablosu</h2>
+          <p class="intro-desc">
+            Tablo başlıklarına (<strong>Puan</strong>, <strong>Proje</strong>, <strong>Kategori</strong>, <strong>Bakış</strong>) tıklayarak anında sıralayabilir,
+            arama kutusuna yazdıkça eşleşen satırları vurgulu olarak görebilirsin. Tamamen tarayıcıda çalışır; izleyici veya dış bağımlılık içermez.
+          </p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val" id="statTotal">281</div>
+            <div class="stat-lbl">Listelenen satır</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statReview">0</div>
+            <div class="stat-lbl">İnceleme / notlu</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statAvg">0.0</div>
+            <div class="stat-lbl">Ortalama puan</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Arama ve filtreler">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="Tabloda ara: proje, kategori, açıklama, pratik not (örn. wasm, pdf, rdkit, mcp)..." autocomplete="off" />
+          <span class="kbd-hint">/</span>
+        </div>
+        <select id="scoreFilter" class="control-select" aria-label="Puan filtresi">
+          <option value="all">Tüm Puanlar</option>
+          <option value="9">Sadece 9/10</option>
+          <option value="8">8/10 ve üzeri</option>
+          <option value="7">7/10 ve üzeri</option>
+          <option value="6down">6/10 ve altı</option>
+        </select>
+        <select id="viewFilter" class="control-select" aria-label="Bakış filtresi">
+          <option value="all">Tüm Bakışlar</option>
+          <option value="İnceleme / karşılaştırma">İnceleme / karşılaştırma</option>
+          <option value="Kısa tarama">Kısa tarama</option>
+        </select>
+        <select id="sortSelect" class="control-select" aria-label="Sıralama">
+          <option value="score:desc">Puan (Yüksek → Düşük)</option>
+          <option value="score:asc">Puan (Düşük → Yüksek)</option>
+          <option value="name:asc">Proje (A → Z)</option>
+          <option value="name:desc">Proje (Z → A)</option>
+          <option value="cat:asc">Kategori (A → Z)</option>
+          <option value="view:asc">Bakış Türü</option>
+        </select>
+      </div>
+
+      <div class="cat-pills" id="catPills" role="group" aria-label="Kategori filtresi"></div>
+
+      <div class="sub-bar">
+        <div class="sub-left">
+          <label class="check-label">
+            <input type="checkbox" id="onlyNotes" />
+            <span>Sadece pratik notu olanlar</span>
+          </label>
+          <button class="btn" id="btnReset" type="button" style="padding: 4px 10px; font-size: 0.78rem; display: none;">Filtreleri Sıfırla</button>
+        </div>
+        <div class="sub-right">
+          <span class="result-meta" id="resultMeta"></span>
+          <div class="seg-toggle" role="group" aria-label="Satır yoğunluğu">
+            <button type="button" id="densityNormal" class="active">Rahat</button>
+            <button type="button" id="densityCompact">Sıkı</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultsArea" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4>Kapsam ve Sürüm Notu</h4>
+        <p>
+          Liste, önceki GitHub değerlendirmelerinden erişilebilen sohbetleri ve gerçekten ele alınan alternatifleri kapsar.
+          Bir dizinin bütün alt bağlantıları otomatik olarak eklenmemiştir. Yalnız adı geçen veya kimliği netleşmeyen referanslara uydurma adres verilmemiştir.
+        </p>
+        <p>
+          Bağlantı kontrolü kurulum, bakım ve lisans doğrulaması değildir. Yıldız sayıları bu sürümde özellikle sabitlenmemiştir.
+          GitLab ve Hugging Face’teki ilgili birkaç kaynak kendi adresiyle verilmiştir.
+        </p>
+      </div>
+      <div>
+        <h4>Katkıda Bulun</h4>
+        <p>
+          Yeni bir araç önermek veya taşınan bir depoyu güncellemek için GitHub üzerinden Issue veya Pull Request açabilirsin.
+          Yıldız sayısı tek başına ekleme gerekçesi değildir; somut kullanım örneği ve sınır bilgisi beklenir.
+        </p>
+        <button class="btn" id="btnContribFooter" type="button">Katkı Rehberini Oku</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contributing Modal -->
+  <div class="modal-backdrop" id="modalContrib" role="dialog" aria-modal="true" aria-labelledby="modalContribTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalContribTitle">Katkı Rehberi</h3>
+        <button class="modal-close" data-close="modalContrib" aria-label="Kapat">&times;</button>
+      </div>
+      <p>Yeni bir araç eklemek için Issue veya pull request ile şunları paylaş:</p>
+      <ol>
+        <li><strong>Resmî depo bağlantısı.</strong></li>
+        <li><strong>Çözdüğü iş</strong> ve tek bir somut kullanım örneği.</li>
+        <li><strong>Denediysen işletim sistemi ve sürüm.</strong> Yalnızca dokümantasyona baktıysan bunu belirt.</li>
+        <li><strong>Bir sınır:</strong> kurulum, donanım, dış servis, lisans veya veri gizliliği.</li>
+        <li><strong>Yakın alternatifi varsa</strong> ne zaman bunu seçtiğini yaz.</li>
+      </ol>
+      <p>
+        Yıldız sayısı tek başına ekleme gerekçesi değil. Projeyle ilişkin varsa belirt. Proje başka adrese taşındıysa yeni kayıt açmak yerine mevcut satırı düzelt.
+        Resmî doküman ya da tekrar edilebilir küçük bir örnek, reklam metninden daha faydalı.
+      </p>
+    </div>
+  </div>
+
+  <!-- Scope Modal -->
+  <div class="modal-backdrop" id="modalScope" role="dialog" aria-modal="true" aria-labelledby="modalScopeTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalScopeTitle">Kapsam ve Metodoloji</h3>
+        <button class="modal-close" data-close="modalScope" aria-label="Kapat">&times;</button>
+      </div>
+      <p>
+        Bu katalog <strong>281 benzersiz kayıt</strong> içerir. Aynı proje yalnız bir kez listelenir.
+      </p>
+      <ul>
+        <li><strong>İnceleme / karşılaştırma:</strong> Kullanım senaryosuna veya alternatifine bakılan projeleri gösterir.</li>
+        <li><strong>Kısa tarama:</strong> Daha geniş keşiflerde işlevi not edilen projeleri gösterir.</li>
+        <li><strong>Önemli not:</strong> Bu ayrım her projenin kurulup denendiği anlamına gelmez. Pratik notun bulunmaması, kurulum veya kullanım hakkında ek not düşülmediğini gösterir.</li>
+      </ul>
+      <p>
+        Liste, önceki GitHub değerlendirmelerinden erişilebilen sohbetleri ve gerçekten ele alınan alternatifleri kapsar.
+        Bağlantı kontrolü kurulum, bakım ve lisans doğrulaması değildir. Yıldız sayıları bu sürümde özellikle sabitlenmemiştir.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const PROJECTS = [{"id": 1, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "CLI-Anything", "score": 9, "desc": "Mevcut uygulamalara komut satırı arayüzü üretmeye yardımcı olan ajan iş akışı.", "note": "Bir masaüstü aracını otomasyona açmak için iyi başlangıç; üretilen komut ve çıktıları test etmek gerekir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/HKUDS/CLI-Anything"}, {"id": 2, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Agent-Reach", "score": 7, "desc": "Ajanlara web, RSS ve çeşitli platformlar için bağlayıcılar hazırlar.", "note": "Keşif aracı; her kaynağın erişim şartı ve kimlik bilgisi ayrı yönetilir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/Panniantong/Agent-Reach"}, {"id": 3, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Codebase Memory MCP", "score": 9, "desc": "Kodun sembol, çağrı ve bağımlılık ilişkilerini sorgulanabilir bir grafa çevirir.", "note": "Büyük depoda değişiklik etkisini görmek için; dinamik ilişkileri kaynakta doğrula.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/DeusData/codebase-memory-mcp"}, {"id": 4, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "GitDiagram", "score": 8, "desc": "GitHub deposunun yapısını etkileşimli mimari diyagramıyla özetler.", "note": "İlk kod turunu hızlandırır; çıkarılan ilişkiler kesin bağımlılık kanıtı değildir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/ahmedkhaleel2004/gitdiagram"}, {"id": 5, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "scientific-agent-skills", "score": 8, "desc": "Araştırma, bilimsel yazım ve veri analizi için ajan prosedürleri derler.", "note": "İhtiyaç duyulan beceriyi seç; script ve bağımlılıkları incele.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/K-Dense-AI/scientific-agent-skills"}, {"id": 6, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "ai-engineering-hub", "score": 8, "desc": "RAG, ajan, ses ve veri işleri için bağımsız örnek projeler sunar.", "note": "Öğrenme deposu; tek parça üretim platformu değil.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/patchy631/ai-engineering-hub"}, {"id": 7, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "skills", "score": 7, "desc": "Kod ajanları için araştırma, planlama ve uygulama iş akışları derler.", "note": "Küçük ve ölçülebilir görevlerde yaklaşımı dene.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/humanlayer/skills"}, {"id": 8, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "awesome-design-md", "score": 8, "desc": "Arayüzlerin tasarım dilini okunabilir DESIGN.md dosyalarıyla belgeler.", "note": "Tutarlı tasarım kuralları çıkarmak için; görsel kimliği kopyalama izni değil.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/VoltAgent/awesome-design-md"}, {"id": 9, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "founder-skill", "score": 7, "desc": "Kurucu ve ürün kararlarını sorgulayan bir ajan becerisi.", "note": "Konumlandırma çalışmasına yardımcı; müşteri görüşmesinin yerini tutmaz.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/Jakeschincariol/founder-skill"}, {"id": 10, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "replica-skill", "score": 5, "desc": "Arayüz referansından bir uygulama taslağı çıkarma yaklaşımı.", "note": "Yalnız kendi ya da izinli tasarımlarda; lisans ve marka sınırlarını kontrol et.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/Jakeschincariol/replica-skill"}, {"id": 11, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "mimic", "score": 6, "desc": "Web arayüzlerinden görsel referans çıkarmaya yönelik ajan iş akışı.", "note": "İzinli prototiplerde yararlı; kaynak kodun veya iş mantığının kopyası değildir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/sumanrox/mimic"}, {"id": 12, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "bla", "score": 5, "desc": "Kod analizinde dil modeli tabanlı ajanların sınırlarını inceleyen araştırma prototipi.", "note": "Bir koruma garantisi veya üretim güvenlik sınırı sayma.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/qybaihe/bla"}, {"id": 13, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "WebLLM", "score": 9, "desc": "Uyumlu dil modellerini tarayıcıda WebGPU ile çalıştırır.", "note": "Hafif yerel sohbet için; ilk model indirmesi ve cihaz uyumu belirleyici.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/mlc-ai/web-llm"}, {"id": 14, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "qwen-code", "score": 7, "desc": "Terminalde çalışan bir kodlama ajanı.", "note": "Ajan istemcisi karşılaştırmasına dahil; model erişimi ayrı mesele.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/QwenLM/qwen-code"}, {"id": 15, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "opencode", "score": 8, "desc": "Terminal ve başka arayüzler üzerinden kullanılabilen kodlama ajanı.", "note": "Farklı model sağlayıcılarıyla deneme için; yetki ve maliyet ayarlarını incele.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/anomalyco/opencode"}, {"id": 16, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "ollama", "score": 9, "desc": "Dil modellerini yerelde çalıştırır ve yerel API sunar.", "note": "Geliştirme deneyleri için kolay; sonuç kalitesi ve hız seçilen modele ve cihaza bağlı.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/ollama/ollama"}, {"id": 17, "cat": "Video, ses ve görüntü", "name": "Recordly", "score": 8, "desc": "Ekran kaydını otomatik yakınlaştırma ve imleç efektleriyle ürün demosuna dönüştürür.", "note": "Resmî 2.0 masaüstü sürümünde ticari kullanım Plus gerektirir; yayımlanan kaynak ve kendi derlediğin sürüm AGPLv3 kapsamındadır. https://recordly.dev/terms", "view": "İnceleme / karşılaştırma", "url": "https://github.com/webadderallorg/Recordly"}, {"id": 18, "cat": "Video, ses ve görüntü", "name": "openscreen", "score": 8, "desc": "Ekran kayıtlarını sunuma uygun yakınlaştırma ve düzenlemeyle hazırlar.", "note": "Ürün demosu; hedef işletim sistemi ve dışa aktarımı bir örnekle kontrol et.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/getopenscreen/openscreen"}, {"id": 19, "cat": "Video, ses ve görüntü", "name": "OpenMontage", "score": 8, "desc": "Ajan destekli video üretim ve montaj iş akışları sağlar.", "note": "Tek kısa kliple dene; iş akışı ve bağımlılık yükü sıradan bir ekran kaydediciden fazla.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/OpenMontageInc/OpenMontage"}, {"id": 20, "cat": "Video, ses ve görüntü", "name": "OpenCut", "score": 8, "desc": "Tarayıcıda zaman çizelgesiyle video düzenleme sunar.", "note": "Tarayıcıdaki opencut.app, Classic editörü sunuyor. Bağlantıdaki GitHub deposu geliştirilmekte olan yeni sürüme ait; Classic kaynak deposu arşivlenmiş. https://opencut.app/", "view": "İnceleme / karşılaştırma", "url": "https://github.com/OpenCut-app/OpenCut"}, {"id": 21, "cat": "Video, ses ve görüntü", "name": "DonkeyCut", "score": 8, "desc": "Çok kanallı zaman çizelgesine sahip video düzenleyici.", "note": "Yerel medya işleme ilginç; dışa aktarma ve tarayıcı sınırlarını örnekle test et.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/DonkeyCut/Donkey"}, {"id": 22, "cat": "Video, ses ve görüntü", "name": "VoiceStudio", "score": 8, "desc": "Konuşma sentezi ve ses işleme işlerini yerel stüdyo etrafında toplar.", "note": "Seslendirme prototipi; model gereksinimleri ve ses kullanım izinlerini kontrol et.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/debpalash/VoiceStudio"}, {"id": 23, "cat": "Video, ses ve görüntü", "name": "Z-Image", "score": 8, "desc": "Metinden görüntü üreten bir model ailesi.", "note": "Görsel prototipleme; varyantların donanım ve ağırlık lisansları ayrı değerlendirilmeli.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/Tongyi-MAI/Z-Image"}, {"id": 24, "cat": "Video, ses ve görüntü", "name": "img2threejs", "score": 6, "desc": "Görselden Three.js için etkileşimli sahne taslağı üretmeyi dener.", "note": "Hızlı prototip; hassas, üretime hazır 3B geometri bekleme.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/img2threejs/img2threejs"}, {"id": 25, "cat": "Video, ses ve görüntü", "name": "machinevision-toolbox-python", "score": 8, "desc": "Kamera geometrisi, görüntü işleme ve bilgisayarlı görü için Python araçları.", "note": "Eğitim ve araştırma için güçlü; tarayıcıya doğrudan taşınan bir UI değil.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/petercorke/machinevision-toolbox-python"}, {"id": 26, "cat": "Video, ses ve görüntü", "name": "wasm-vips", "score": 8, "desc": "libvips görüntü işleme motorunu WebAssembly ortamına taşır.", "note": "Büyük görsel araçlarında iyi aday; bellek ve dosya biçimi sınırlarını ölç.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/kleisauke/wasm-vips"}, {"id": 27, "cat": "Video, ses ve görüntü", "name": "ffmpeg.wasm", "score": 8, "desc": "FFmpeg’in medya işlemlerini WebAssembly üzerinden çalıştırır.", "note": "Yerel dönüştürme için; büyük dosyada bellek ve hız sınırları var.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/ffmpegwasm/ffmpeg.wasm"}, {"id": 28, "cat": "PDF, belgeler ve görsel araçlar", "name": "paperless-ngx", "score": 9, "desc": "Belgeleri OCR, etiket ve tam metin aramayla arşivler.", "note": "Kendi arşivini kurmak için; sürekli çalışan bir servis ister.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/paperless-ngx/paperless-ngx"}, {"id": 29, "cat": "PDF, belgeler ve görsel araçlar", "name": "markitdown", "score": 9, "desc": "Farklı belge biçimlerinden Markdown metni çıkarır.", "note": "Arama ve indeksleme için iyi ara katman; piksel hassasiyetinde dönüştürmez.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/microsoft/markitdown"}, {"id": 30, "cat": "PDF, belgeler ve görsel araçlar", "name": "docling", "score": 8, "desc": "Belge düzenini, metni ve tabloları yapılandırılmış biçimde çıkarır.", "note": "Toplu belge alımı; karmaşık sayfalarda örnek sonuçları doğrula.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/docling-project/docling"}, {"id": 31, "cat": "PDF, belgeler ve görsel araçlar", "name": "Nano-PDF", "score": 6, "desc": "PDF sayfasında doğal dille görsel düzenleme yapar.", "note": "Sunum taslağında ilginç; aranabilir metin ve hassas belge bütünlüğüne güvenme.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/gavrielc/Nano-PDF"}, {"id": 32, "cat": "PDF, belgeler ve görsel araçlar", "name": "lookscanned.io", "score": 8, "desc": "PDF’ye taranmış kâğıt görünümü verir.", "note": "Görsel efekt için kullan; arama ve erişilebilirlik ihtiyacı varsa orijinali sakla.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/lookscanned/lookscanned.io"}, {"id": 33, "cat": "PDF, belgeler ve görsel araçlar", "name": "pdfme", "score": 9, "desc": "Şablonlardan form, sertifika ve benzeri PDF’ler üretir.", "note": "Tekrarlı belge üretiminde güçlü; genel amaçlı PDF düzenleyicisi değil.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/pdfme/pdfme"}, {"id": 34, "cat": "PDF, belgeler ve görsel araçlar", "name": "texify", "score": 7, "desc": "Denklem görsellerinden düzenlenebilir LaTeX çıkarmayı hedefler.", "note": "Formüllerde hızlı taslak; matematiksel doğruluk için insan kontrolü şart.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/VikParuchuri/texify"}, {"id": 35, "cat": "PDF, belgeler ve görsel araçlar", "name": "heyo-docs", "score": 6, "desc": "Markdown ve API tanımlarından yazılım dokümantasyonu sitesi üretir.", "note": "Yeni belge sitesi için aday; mevcut sade bir sitede ek bakım maliyeti var.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/heyo-sh/heyo-docs"}, {"id": 36, "cat": "PDF, belgeler ve görsel araçlar", "name": "markmap", "score": 9, "desc": "Markdown başlık yapısını etkileşimli zihin haritasına çevirir.", "note": "Notları tek hamlede haritala; karmaşık ilişki grafiği için ayrı araç gerekir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/markmap/markmap"}, {"id": 37, "cat": "PDF, belgeler ve görsel araçlar", "name": "image-scrubber", "score": 8, "desc": "Görsellerde metadata kaldırmayı ve seçili bölgeleri gizlemeyi kolaylaştırır.", "note": "Paylaşım öncesi iyi başlangıç; bulanıklaştırmayı güvenli sansür sayma.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/everestpipkin/image-scrubber"}, {"id": 38, "cat": "PDF, belgeler ve görsel araçlar", "name": "ShareClean", "score": 7, "desc": "Bağlantılardaki bilinen takip parametrelerini temizler.", "note": "Hızlı paylaşım aracı; bağlantının işlevsel parametrelerini koruduğunu kontrol et.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/OmarH-creator/ShareClean"}, {"id": 39, "cat": "PDF, belgeler ve görsel araçlar", "name": "qrazybox", "score": 8, "desc": "QR kodlarını hücre hücre incelemeye yardımcı olur.", "note": "Kısmen hasarlı kod analizi için; her kodu kurtarma garantisi yok.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/Merricx/qrazybox"}, {"id": 40, "cat": "PDF, belgeler ve görsel araçlar", "name": "svg-path-editor", "score": 8, "desc": "SVG yolunun noktalarını ve eğrilerini görsel olarak düzenler.", "note": "Tek bir vektör yoluna hızlı müdahale; tam vektör çizim paketi değil.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/Yqnn/svg-path-editor"}, {"id": 41, "cat": "PDF, belgeler ve görsel araçlar", "name": "jsoncrack.com", "score": 8, "desc": "JSON ve benzeri yapılandırılmış verileri etkileşimli grafikle gösterir.", "note": "İç içe veriyi keşfet; çok büyük dosyada görünüm kalabalıklaşabilir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/AykutSarac/jsoncrack.com"}, {"id": 42, "cat": "PDF, belgeler ve görsel araçlar", "name": "csv-repair", "score": 6, "desc": "Bozuk CSV girdileri için onarım yaklaşımı sunar.", "note": "Çıktıyı orijinalle karşılaştır; dosya yapısı her zaman tek anlamlı değildir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/hsr88/csv-repair"}, {"id": 43, "cat": "PDF, belgeler ve görsel araçlar", "name": "AperiSolve", "score": 7, "desc": "Görselleri farklı analiz görünümlerinde inceleyen adli analiz arayüzü.", "note": "Eğitim ve kendi dosyaların için; hassas dosyaları çevrimiçi örneğe yükleme.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/Zeecka/AperiSolve"}, {"id": 44, "cat": "Dosya paylaşımı ve yerel sunucular", "name": "FileSync", "score": 8, "desc": "WebRTC tabanlı eşler arası dosya aktarımı ve senkronizasyonu sağlar.", "note": "Tarayıcıdan aktarım için iyi aday; ağ ve bağlantı kopması test edilmeli.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/polius/FileSync"}, {"id": 45, "cat": "Dosya paylaşımı ve yerel sunucular", "name": "altersend", "score": 8, "desc": "Cihazlar arasında doğrudan dosya aktarımı; tarayıcıdan alım seçeneği de var.", "note": "Masaüstü ve mobil ekosistemi için; gönderen tarafını salt web uygulaması sanma.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/denislupookov/altersend"}, {"id": 46, "cat": "Dosya paylaşımı ve yerel sunucular", "name": "PairDrop", "score": 8, "desc": "Yakındaki ya da eşleştirilmiş cihazlar arasında tarayıcıdan paylaşım sunar.", "note": "Hızlı kullanım; kendi kurulumunda sinyalleşme servisini hesaba kat.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/schlagmichdoch/PairDrop"}, {"id": 47, "cat": "Dosya paylaşımı ve yerel sunucular", "name": "filepizza", "score": 8, "desc": "Dosyayı bir paylaşım bağlantısıyla tarayıcılar arasında aktarır.", "note": "Tek seferlik gönderim için güçlü UX; gönderen oturumunun açık kalması gerekebilir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/kern/filepizza"}, {"id": 48, "cat": "Dosya paylaşımı ve yerel sunucular", "name": "obsidian-byoc", "score": 7, "desc": "Obsidian kasasını kullanıcının seçtiği bulut sağlayıcısıyla eşler.", "note": "Kendi depolamanı kullan; eşitleme ile yedekleme aynı şey değil.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/winters27/obsidian-byoc"}, {"id": 49, "cat": "Dosya paylaşımı ve yerel sunucular", "name": "CasaOS", "score": 8, "desc": "Ev sunucusu uygulamalarını ve depolamayı bir panelde toplar.", "note": "Yerel sunucu kurmak için; tek başına masaüstü son kullanıcı uygulaması değil.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/IceWhaleTech/CasaOS"}, {"id": 50, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "duckdb-wasm", "score": 9, "desc": "CSV ve Parquet gibi veri dosyalarında tarayıcı içinde analitik SQL çalıştırır.", "note": "Büyükçe tabloyu hızlıca sorgulamak için; tarayıcı bellek sınırı geçerli.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/duckdb/duckdb-wasm"}, {"id": 51, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "sql.js", "score": 9, "desc": "SQLite veritabanlarını JavaScript/WebAssembly ile tarayıcıda açar ve sorgular.", "note": "Yerel veritabanı düzenleme; değiştirilmiş çıktıyı ayrıca kaydet.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/sql-js/sql.js"}, {"id": 52, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "cytoscape.js", "score": 9, "desc": "Düğüm ve bağlantı ağlarını görselleştirir, bazı grafik analizlerini sunar.", "note": "Bağlantı haritaları ve bilimsel ağlar için; kullanılabilir bir düzen seçmek gerekir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/cytoscape/cytoscape.js"}, {"id": 53, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "GeoLibre", "score": 8, "desc": "Coğrafi verileri tarayıcı veya masaüstünde açar, görselleştirir ve analiz eder.", "note": "Harita prototipi; uzak verinin erişim ve CORS şartları değişebilir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/opengeos/GeoLibre"}, {"id": 54, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "openscad-wasm", "score": 8, "desc": "Kodla tarif edilen parametrik CAD modellerini tarayıcıya getirir.", "note": "Ölçüyle değişen 3B parçalar için; karmaşık modeller ağır çalışabilir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/openscad/openscad-wasm"}, {"id": 55, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Pascal Editor", "score": 8, "desc": "Bina ve iç mekânları 2B/3B sahnede düzenlemeyi sağlar.", "note": "Görsel planlama için; üretim CAD/BIM doğruluğu varsayma.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/pascalorg/editor"}, {"id": 56, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "MarkovJunior", "score": 8, "desc": "Küçük desen dönüştürme kurallarından 2B/3B sahneler üretir.", "note": "Labirent veya voxel tasarımı için; önce hazır örnekleri dene.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/mxgmn/MarkovJunior"}, {"id": 57, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "MarkovJuniorWeb", "score": 7, "desc": "MarkovJunior akışına tarayıcıdan erişim sağlar.", "note": "Kurulum yapmadan kuralları keşfet; ana motorla sürüm eşitliği varsayma.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/Yuu6883/MarkovJuniorWeb"}, {"id": 58, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "v86", "score": 8, "desc": "Tarayıcıda x86 bilgisayar emülasyonu yapar.", "note": "Eğitim ve nostalji için; doğal donanım performansı ve erişimi bekleme.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/copy/v86"}, {"id": 59, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "webvm", "score": 7, "desc": "Tarayıcı içinde Linux kullanıcı ortamı çalıştırır.", "note": "Kurulumsuz deneme; yerel terminal veya tam masaüstü VM ile aynı şey değil.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/leaningtech/webvm"}, {"id": 60, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "jupyterlite", "score": 8, "desc": "Jupyter deneyimini tarayıcıya taşır.", "note": "Küçük eğitim defterleri için; tüm Python paketleri desteklenmez.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/jupyterlite/jupyterlite"}, {"id": 61, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "pyodide", "score": 9, "desc": "Python ve seçilmiş bilimsel paketleri tarayıcıda çalıştırır.", "note": "Öğretici ve yerel hesaplama için; yerel Python’la tam uyumluluk bekleme.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/pyodide/pyodide"}, {"id": 62, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "nautilus_trader", "score": 8, "desc": "Nicel stratejileri olay tabanlı biçimde geliştirip geriye dönük test etmeye yarar.", "note": "İlk kullanım simülasyon olsun; ücret, kayma ve canlı işlem riski ayrı.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/nautechsystems/nautilus_trader"}, {"id": 63, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Leaflet-GIS-Web-App", "score": 7, "desc": "Leaflet tabanlı bir web haritasında coğrafi veri çalışma örneği.", "note": "GIS arayüzü için başlangıç; dosya biçimi kapsamını test et.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/abport/Leaflet-GIS-Web-App"}, {"id": 64, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "tryjs", "score": 7, "desc": "Tarayıcıda JavaScript/TypeScript denemek için küçük bir oyun alanı.", "note": "Hızlı örnekler için; üretim geliştirme ortamı yerine geçmez.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/berkinduz/tryjs"}, {"id": 65, "cat": "Bilim ve hesaplamalı kimya", "name": "3Dmol.js", "score": 9, "desc": "Molekülleri ve proteinleri tarayıcıda 3B gösterir.", "note": "Yerel görüntüleme için; görüntü bir hesaplama veya doğrulama sonucu değildir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/3dmol/3Dmol.js"}, {"id": 66, "cat": "Bilim ve hesaplamalı kimya", "name": "molstar-components", "score": 7, "desc": "Mol* tabanlı moleküler görüntülemeyi bileşenlerle kullanmaya yardımcı olur.", "note": "Entegrasyon örneği; projenin ana görüntüleyicisiyle karıştırma.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/molstar/molstar-components"}, {"id": 67, "cat": "Bilim ve hesaplamalı kimya", "name": "rdkit-js", "score": 9, "desc": "RDKit kimya işlevlerinin bir bölümünü JavaScript/WebAssembly ile sunar.", "note": "SMILES doğrulama, 2B çizim ve benzerlik için; masaüstü RDKit ile eş kapsamlı değil.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/rdkit/rdkit-js"}, {"id": 68, "cat": "Bilim ve hesaplamalı kimya", "name": "ketcher", "score": 9, "desc": "Molekül ve reaksiyon çizmek için web editörü.", "note": "Çizim ve kimyasal veri girişi; ileri işlemlerde servis tercihine dikkat.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/epam/ketcher"}, {"id": 69, "cat": "Bilim ve hesaplamalı kimya", "name": "sci-form", "score": 8, "desc": "Organik moleküller için konformer üretme kütüphanesi.", "note": "Tarayıcıda 3B başlangıç yapıları için; metal koordinasyonu veya nihai force field garantisi değil.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/jigonzalez930209/sci-form"}, {"id": 70, "cat": "Bilim ve hesaplamalı kimya", "name": "smilesDrawer", "score": 8, "desc": "SMILES dizisini 2B molekül çizimine çevirir.", "note": "Hafif görsel önizleme; kimyasal doğrulama ve 3B üretim ayrı iş.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/reymond-group/smilesDrawer"}, {"id": 71, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "searxng", "score": 9, "desc": "Birden fazla arama motorundan gelen sonuçları kendi sunucunda birleştirir.", "note": "Kendi bağımsız web indeksi değildir; yukarı akış sağlayıcılarına bağlı.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/searxng/searxng"}, {"id": 72, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "seo-monster", "score": 7, "desc": "SEO incelemelerini ajan veya entegrasyon katmanına taşıyan otomasyon araçları.", "note": "İç kullanım için; tarama verisi sıralama garantisi vermez.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/avansaber/seo-monster"}, {"id": 73, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "PlacesToPostYourStartup", "score": 7, "desc": "Ürün tanıtımı için başvurulabilecek topluluk ve dizinleri listeler.", "note": "Kısa liste yapmak için; her bağlantının güncelliğini ve kitle uyumunu kontrol et.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/mmccaff/PlacesToPostYourStartup"}, {"id": 74, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "NoSignups (eski FckSignups)", "score": 8, "desc": "Üyelik istemeyen araçlara yönlendiren bir keşif dizini.", "note": "Aracı barındırmaz; listelenen projelerin lisansları ayrı.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/BraveOPotato/NoSignups"}, {"id": 75, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "postiz-app", "score": 8, "desc": "Birden çok sosyal kanalda içerik planlama ve yayın yönetimi sağlar.", "note": "Kendi kurulumunda operasyon, API yetkisi ve güncellemeleri hesaba kat.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/gitroomhq/postiz-app"}, {"id": 76, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "BillionMail", "score": 7, "desc": "Kendi sunucunda posta listesi ve bülten gönderimini yönetir.", "note": "Gönderim itibarı ve teslimat sorumluluğu da sana geçer.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/Billionmail/BillionMail"}, {"id": 77, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "TaxHacker", "score": 7, "desc": "Fiş, fatura ve işlemleri yapay zekâ yardımıyla sınıflandıran ön muhasebe aracı.", "note": "Kendi verinde örnekle dene; muhasebe doğrulamasının yerini tutmaz.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/vas3k/TaxHacker"}, {"id": 78, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "linky", "score": 7, "desc": "Bağlantıları tek bir profil sayfasında toplar.", "note": "Hızlı bir link-in-bio sayfası için; ileri ihtiyaçları ayrı test et.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/trylinky/linky"}, {"id": 79, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "LinkStack", "score": 8, "desc": "Kendi sunucunda bir bağlantı profil sayfası oluşturur.", "note": "Kendi alan adını ve verini yönetmek için; sunucu bakımı gerekir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/LinkStackOrg/LinkStack"}, {"id": 80, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "littlelink", "score": 8, "desc": "Tek sayfalık bağlantı profili için sade şablon sağlar.", "note": "En hafif seçenek; hesap veya yönetim paneli bekleme.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/sethcottle/littlelink"}, {"id": 81, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "Instatic", "score": 7, "desc": "Kendi sunucunda kurulabilen görsel site oluşturucu/CMS fikri.", "note": "Prototip için ilginç; üretimde güncelleme ve dışa aktarımı doğrula.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/CoreBunch/Instatic"}, {"id": 82, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "saas-starter", "score": 8, "desc": "Next.js tabanlı SaaS için oturum, panel ve ödeme başlangıcı sunar.", "note": "Hazır ürün değil; ödeme sağlayıcısı ve ülke uyumunu doğrula.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/nextjs/saas-starter"}, {"id": 83, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "Kotahi", "score": 8, "desc": "Akademik makale başvurusu, hakemlik ve yayın iş akışlarını yönetir.", "note": "Özelleştirilebilir editoryal süreç için; kurulum ve eğitim maliyetini ayır.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/eLifePathways/Kotahi"}, {"id": 84, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "janeway", "score": 8, "desc": "Dergi işletimi, hakemlik ve açık erişim yayını birleştirir.", "note": "Dergi kurmak için; sürüm geçişlerini ve taşıma planını dene.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/openlibhums/janeway"}, {"id": 85, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "hotcrp", "score": 8, "desc": "Konferans başvurusu, program komitesi ve değerlendirmeyi yönetir.", "note": "Konferans için güçlü; tam dergi portalı bekleme.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/kohler/hotcrp"}, {"id": 86, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "ojs", "score": 9, "desc": "Dergi başvuru, hakemlik, editörlük ve yayın süreçlerini uçtan uca yönetir.", "note": "Olgun dergi altyapısı arayanlara; günlük bakım yine gerekir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/pkp/ojs"}, {"id": 87, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "the-book-of-secret-knowledge", "score": 8, "desc": "Sistem yönetimi ve geliştirici araçlarına dair bağlantı ve not rehberi.", "note": "VPS sorunlarında keşif için; komutu resmî kaynakla teyit etmeden çalıştırma.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/trimstray/the-book-of-secret-knowledge"}, {"id": 88, "cat": "Güvenlik ve sistem yönetimi", "name": "cilium", "score": 9, "desc": "Kubernetes ağını, ağ politikalarını ve gözlemlenebilirliği eBPF ile yönetir.", "note": "Küme altyapısı için güçlü; küçük bir web aracına eklenen kütüphane değil.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/cilium/cilium"}, {"id": 89, "cat": "Güvenlik ve sistem yönetimi", "name": "ghidra", "score": 9, "desc": "Derlenmiş programları anlamak için tersine mühendislik ortamı sunar.", "note": "Kendi yazılımın ve yetkili analiz için; öğrenme eşiği var.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/NationalSecurityAgency/ghidra"}, {"id": 90, "cat": "Güvenlik ve sistem yönetimi", "name": "enigma-simulator", "score": 7, "desc": "Tarihî Enigma şifre makinesinin davranışını simüle eder.", "note": "Kriptografi tarihi ve eğitim için; modern güvenlik sistemi değil.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/NationalSecurityAgency/enigma-simulator"}, {"id": 91, "cat": "Güvenlik ve sistem yönetimi", "name": "BAM", "score": 7, "desc": "İkili dosya analizinde program yapısına dair bilgiler sunar.", "note": "Savunma amaçlı dosya inceleme için; tek araçla güvenlik kararı verme.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/nsacyber/BAM"}, {"id": 92, "cat": "Güvenlik ve sistem yönetimi", "name": "Crucix", "score": 7, "desc": "Açık veri kaynaklarını tek olay ve izleme panosunda toplar.", "note": "Kaynak keşfi için; veriyi bağımsız doğrulamadan karar verme.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/calesthio/Crucix"}, {"id": 93, "cat": "Güvenlik ve sistem yönetimi", "name": "situation-monitor", "score": 7, "desc": "Haber ve jeopolitik açık verileri tek bir harita/panoda toplar.", "note": "Fikir ve prototip için; veri kaynağı şartlarını ve lisansı kontrol et.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/hipcityreg/situation-monitor"}, {"id": 94, "cat": "Güvenlik ve sistem yönetimi", "name": "sherlock", "score": 8, "desc": "Bir kullanıcı adının çeşitli açık sitelerde bulunup bulunmadığını araştırır.", "note": "Kendi hesap izini incelemek için; aynı ad aynı kişi demek değildir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/sherlock-project/sherlock"}, {"id": 95, "cat": "Güvenlik ve sistem yönetimi", "name": "maigret", "score": 7, "desc": "Kullanıcı adı eşleşmelerini açık kaynaklardan toplar.", "note": "Çıktıları elle doğrula; eşleşme kimlik kanıtı değildir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/soxoj/maigret"}, {"id": 96, "cat": "Güvenlik ve sistem yönetimi", "name": "strix", "score": 5, "desc": "Otonom güvenlik testi odaklı ajan projesi.", "note": "Genel kullanıma önerilmez; kapsamlı yetki ve insan denetimi gerektirir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/usestrix/strix"}, {"id": 97, "cat": "Güvenlik ve sistem yönetimi", "name": "METATRON", "score": 5, "desc": "Güvenlik keşif çıktılarının ajanla yorumlanmasına yönelik deneysel proje.", "note": "Üretim aracı olarak değil, tarihsel inceleme kaydı olarak tutuldu.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/sooryathejas/METATRON"}, {"id": 98, "cat": "Güvenlik ve sistem yönetimi", "name": "HellPot", "score": 5, "desc": "Bot trafiği üzerine honeypot yaklaşımı sergiler.", "note": "İzleme ve eğitim bağlamı; üretim siteleri için varsayılan çözüm değil.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/yunginnanet/HellPot"}, {"id": 99, "cat": "Güvenlik ve sistem yönetimi", "name": "malicious-pdf", "score": 4, "desc": "Riskli PDF davranışlarını güvenlik araştırması açısından belgeleyen test projesi.", "note": "Genel kullanıma önerilmez; güvenli belge inceleme yaklaşımı tercih edilir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/jonaslejon/malicious-pdf"}, {"id": 100, "cat": "Güvenlik ve sistem yönetimi", "name": "Goby", "score": 6, "desc": "Ajanlara tarayıcı etkileşimi sağlayan uzantı yaklaşımı.", "note": "Yalnız izinli görevlerde, açık kullanıcı denetimiyle değerlendir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/juguang/Goby"}, {"id": 101, "cat": "Dosya paylaşımı ve yerel sunucular", "name": "PeerDrop", "score": 8, "desc": "Tek sayfalık tarayıcılar arası eşler arası dosya aktarımı.", "note": "Hafif bir başlangıç; dış sinyalleşme bağımlılığına ve ağ davranışına bak.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/BlackCreepyCat/PeerDrop.html"}, {"id": 102, "cat": "Dosya paylaşımı ve yerel sunucular", "name": "freedrop", "score": 8, "desc": "WebRTC ile tarayıcı ve komut satırı arasında dosya paylaşımını hedefler.", "note": "İki uçtaki kullanıcı deneyimini ve ağ uyumunu test et.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/tiann/freedrop"}, {"id": 103, "cat": "Dosya paylaşımı ve yerel sunucular", "name": "zero-share", "score": 7, "desc": "Sunucuya başvurmadan eşleştirme yapılabilen WebRTC paylaşım aracı.", "note": "Kapalı ağ deneylerinde ilginç; iki tarafın da eşleştirme adımlarını yapması gerekir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/ntsd/zero-share"}, {"id": 104, "cat": "Dosya paylaşımı ve yerel sunucular", "name": "thinair", "score": 7, "desc": "Statik bir web sayfasıyla, QR veya ses üzerinden WebRTC eşleştirme sunar.", "note": "Deneysel ve hafif; lisans ve istemci uyumunu doğrulamadan entegre etme.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/mbarlow/thinair"}, {"id": 105, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "cytoscape-web", "score": 8, "desc": "Karmaşık ağları tarayıcıda incelemek ve biçimlendirmek için Cytoscape uygulaması.", "note": "Hazır uygulama arayanlara; Cytoscape.js ayrı bir kütüphane.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/cytoscape/cytoscape-web"}, {"id": 106, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "BrowserSnip", "score": 7, "desc": "Video ve PDF işlemlerini tarayıcı içinde yapan araç kutusu.", "note": "Tek işte hızlı çözüm; büyük videoda performans sınırlarını ölç.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/ningtoba/BrowserSnip"}, {"id": 107, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "omne", "score": 7, "desc": "Dosya yüklemesi gerektirmeyen tarayıcı araçlarını bir arada sunar.", "note": "Birden çok küçük aracı denemek için; her işlevi ayrı doğrula.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/freezer71/omne"}, {"id": 108, "cat": "Video, ses ve görüntü", "name": "machine-vision-fabric", "score": 7, "desc": "Görüntü işlemeyi farklı dillerde yazılmış, yerel düğümlerle zincirler.", "note": "Endüstriyel prototip için; Windows/Python/C++ ortam uyumu araştırılmalı.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/hmetgundogdu/machine-vision-fabric"}, {"id": 109, "cat": "Bilim ve hesaplamalı kimya", "name": "AutoDock-GPU", "score": 8, "desc": "AutoDock hesaplamalarını uyumlu donanımda hızlandırır.", "note": "Araştırma motoru; docking skorunu deneysel etki sayma.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/forlilab/AutoDock-GPU"}, {"id": 110, "cat": "Bilim ve hesaplamalı kimya", "name": "Meeko", "score": 8, "desc": "Moleküler docking için girdi hazırlığı ve çıktı dönüşümü sunar.", "note": "Hazırlanan yapıyı ve protonasyonu ayrıca doğrula.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/forlilab/Meeko"}, {"id": 111, "cat": "PDF, belgeler ve görsel araçlar", "name": "Granite Docling 258M", "score": 7, "desc": "Bilimsel belge düzenini, metni ve tabloları çıkarmaya yönelik kompakt model.", "note": "Denklem OCR başarısını kendi örneklerinde ölç.", "view": "İnceleme / karşılaştırma", "url": "https://huggingface.co/ibm-granite/granite-docling-258M"}, {"id": 112, "cat": "Güvenlik ve sistem yönetimi", "name": "GRASSMARLIN", "score": 6, "desc": "Endüstriyel ağ görünürlüğü için pasif ağ verisini görselleştirir.", "note": "Yalnız yetkili ortamlar; eski bağımlılıklar yeni ortamlarda sınanmalı.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/nsacyber/GRASSMARLIN"}, {"id": 113, "cat": "Güvenlik ve sistem yönetimi", "name": "Mitigating-Web-Shells", "score": 7, "desc": "Web sunucularında web shell riskini azaltmaya yönelik savunma rehberi.", "note": "Genel güvenlik kontrollerine başlangıç; kurum politikası yerine geçmez.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/nsacyber/Mitigating-Web-Shells"}, {"id": 114, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "qgis-latlontools-plugin", "score": 7, "desc": "QGIS içinde koordinat okuma ve farklı koordinat gösterimleri arasında dönüşüm sağlar.", "note": "Saha verisi ve koordinat temizliği için.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/NationalSecurityAgency/qgis-latlontools-plugin"}, {"id": 115, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "qgis-shapetools-plugin", "score": 7, "desc": "QGIS içinde geodezik ölçüm ve şekil üretimi araçları sunar.", "note": "Harita geometrisinde düzlem ve elipsoid farkına dikkat.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/NationalSecurityAgency/qgis-shapetools-plugin"}, {"id": 116, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "qgis-kmltools-plugin", "score": 7, "desc": "QGIS’te KML verisini içe ve dışa aktarma işlerini kolaylaştırır.", "note": "Google Earth dosyalarını başka harita akışlarına almak için.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/NationalSecurityAgency/qgis-kmltools-plugin"}, {"id": 117, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "qgis-earthsunmoon-plugin", "score": 7, "desc": "Haritada Güneş, Ay ve gün ışığına ilişkin hesaplamalar sunar.", "note": "Zaman dilimi ve veri kaynağı varsayımlarını kontrol et.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/NationalSecurityAgency/qgis-earthsunmoon-plugin"}, {"id": 118, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "qgis-datetimetools-plugin", "score": 6, "desc": "QGIS verilerinde gün ve saat bilgisine dayalı gösterimler oluşturur.", "note": "Zaman damgalı coğrafi kayıtları incelemek için.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/NationalSecurityAgency/qgis-datetimetools-plugin"}, {"id": 119, "cat": "Bilim ve hesaplamalı kimya", "name": "fractalrabbit", "score": 6, "desc": "Aralıklı gözlem senaryoları için sentetik yörünge verisi simüle eder.", "note": "Sentetik veri üretir; gerçek hareketi doğrulamaz.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/NationalSecurityAgency/fractalrabbit"}, {"id": 120, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "dm3k", "score": 5, "desc": "Karar ve optimizasyon problemleri için deneysel örnek proje.", "note": "Araştırma notu; genel optimizasyon kütüphanesi yerine geçmez.", "view": "İnceleme / karşılaştırma", "url": "https://code.nsa.gov/#dm3k"}, {"id": 121, "cat": "Güvenlik ve sistem yönetimi", "name": "Event-Forwarding-Guidance", "score": 7, "desc": "Windows olay kayıtlarını merkezi olarak toplamak üzerine savunma rehberi.", "note": "Kurumsal günlük politikasını tasarlarken referans olarak kullan.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/nsacyber/Event-Forwarding-Guidance"}, {"id": 122, "cat": "Güvenlik ve sistem yönetimi", "name": "CertificateAuthoritySituationalAwareness", "score": 6, "desc": "Windows sertifika otoriteleri ve güven köklerine ilişkin envanter yaklaşımı.", "note": "Kurumsal savunma için; alarmın anlamını elle değerlendir.", "view": "İnceleme / karşılaştırma", "url": "https://code.nsa.gov/"}, {"id": 123, "cat": "Güvenlik ve sistem yönetimi", "name": "HIRS", "score": 7, "desc": "Donanım ve tedarik zinciri bütünlüğünün doğrulanmasına yönelik araçlar.", "note": "Kurumsal altyapıda kıymetli; özel donanım ve kurulum gerektirir.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/nsacyber/HIRS"}, {"id": 124, "cat": "Güvenlik ve sistem yönetimi", "name": "SeaBee", "score": 6, "desc": "eBPF nesneleri için politika tabanlı erişim denetimi sunar.", "note": "Özel Linux ortamları için; genel ağ güvenlik ürünü değil.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/NationalSecurityAgency/SeaBee"}, {"id": 125, "cat": "Güvenlik ve sistem yönetimi", "name": "simp-core", "score": 7, "desc": "Linux sistemleri için güvenlik odaklı yapılandırma ve uyumluluk bileşenleri.", "note": "Kurumsal sistemler için; mevcut politika ve dağıtım desteğini doğrula.", "view": "İnceleme / karşılaştırma", "url": "https://github.com/simp/simp-core"}, {"id": 126, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Magika", "score": 7, "desc": "Dosyanın uzantısına değil gerçek içeriğine bakarak türünü AI ile belirliyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/magika"}, {"id": 127, "cat": "PDF, belgeler ve görsel araçlar", "name": "arXiv LaTeX Cleaner", "score": 8, "desc": "LaTeX projesini arXiv yüklemesine hazır temizliyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google-research/arxiv-latex-cleaner"}, {"id": 128, "cat": "Video, ses ve görüntü", "name": "Draco", "score": 8, "desc": "3D mesh ve point-cloud sıkıştırıyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/draco"}, {"id": 129, "cat": "Video, ses ve görüntü", "name": "model-viewer", "score": 8, "desc": "GLB/GLTF modellerini tarayıcıda interaktif gösteriyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/model-viewer"}, {"id": 130, "cat": "Güvenlik ve sistem yönetimi", "name": "OSV-Scanner", "score": 9, "desc": "Package-lock, requirements, pom.xml vb. bağımlılıklarda CVE arar.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/osv-scanner"}, {"id": 131, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "libphonenumber", "score": 8, "desc": "Telefon numaralarını ayrıştırır, biçimlendirir ve yapısal geçerliliğini kontrol eder.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/libphonenumber"}, {"id": 132, "cat": "Video, ses ve görüntü", "name": "Butteraugli", "score": 7, "desc": "İki görüntü arasındaki algısal kalite farkını ölçüyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/butteraugli"}, {"id": 133, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Brotli", "score": 8, "desc": "Modern veri sıkıştırma.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/brotli"}, {"id": 134, "cat": "Video, ses ve görüntü", "name": "Lyra", "score": 7, "desc": "Konuşmayı çok düşük bitrate ile sıkıştırıyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/lyra"}, {"id": 135, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "Material Symbols", "score": 8, "desc": "Google’ın büyük ikon sistemi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/material-design-icons"}, {"id": 136, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Google LangExtract", "score": 8, "desc": "Uzun ve düzensiz metinlerden LLM kullanarak yapılandırılmış bilgi çıkarıyor; üstelik çıkarılan bilginin kaynak metindeki yerini işaretliyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/langextract"}, {"id": 137, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "TabFM", "score": 7, "desc": "Tablo verileri üzerinde regresyon ve sınıflandırma için önceden eğitilmiş foundation model.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google-research/tabfm"}, {"id": 138, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "TimesFM", "score": 8, "desc": "Geçmiş gözlemlerden zaman serisi tahmini üreten ön eğitimli model.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google-research/timesfm"}, {"id": 139, "cat": "Bilim ve hesaplamalı kimya", "name": "JAX-MD", "score": 7, "desc": "JAX üzerinde diferansiyellenebilir moleküler dinamik sağlıyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/jax-md/jax-md"}, {"id": 140, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Google OR-Tools", "score": 9, "desc": "Çizelgeleme, rotalama, doğrusal/tamsayılı programlama ve constraint solving yapıyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/or-tools"}, {"id": 141, "cat": "Video, ses ve görüntü", "name": "Frame Interpolation", "score": 7, "desc": "Videolarda iki kare arasına yeni kareler üretiyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google-research/frame-interpolation"}, {"id": 142, "cat": "Güvenlik ve sistem yönetimi", "name": "Tsunami", "score": 6, "desc": "Ağ servislerinde yüksek güvenilirlikli açık taraması.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/tsunami-security-scanner"}, {"id": 143, "cat": "Güvenlik ve sistem yönetimi", "name": "OSS-Fuzz", "score": 8, "desc": "Açık kaynak yazılımları sürekli fuzz eder.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/oss-fuzz"}, {"id": 144, "cat": "Güvenlik ve sistem yönetimi", "name": "ClusterFuzz", "score": 7, "desc": "Ölçeklenebilir fuzzing altyapısı.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/clusterfuzz"}, {"id": 145, "cat": "Güvenlik ve sistem yönetimi", "name": "Syzkaller", "score": 7, "desc": "Linux ve diğer çekirdeklerde hata arayan kernel fuzzer.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/syzkaller"}, {"id": 146, "cat": "Güvenlik ve sistem yönetimi", "name": "Security Research", "score": 6, "desc": "Google’ın yayımlanmış güvenlik araştırmaları ve teknik kayıtları.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/security-research"}, {"id": 147, "cat": "Güvenlik ve sistem yönetimi", "name": "TamperChrome", "score": 6, "desc": "HTTP istek ve yanıtlarını tarayıcıda değiştirir.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/tamperchrome"}, {"id": 148, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Differential Privacy", "score": 7, "desc": "Toplu istatistikleri bireyleri açığa çıkarmadan hesaplar.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/differential-privacy"}, {"id": 149, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Pyright", "score": 9, "desc": "Python statik tip analizi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/pyright"}, {"id": 150, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Playwright", "score": 9, "desc": "Tarayıcı test ve otomasyonu.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/playwright"}, {"id": 151, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "DiskANN", "score": 8, "desc": "Büyük vektör koleksiyonlarında yaklaşık en yakın komşu araması yapar.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/DiskANN"}, {"id": 152, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Microsoft GraphRAG", "score": 8, "desc": "Klasik RAG’dan farklı olarak belgelerdeki kişi, kavram, kurum ve ilişkileri bir graph hâline getiriyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/graphrag"}, {"id": 153, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Kernel Memory", "score": 7, "desc": "Uygulamalara kalıcı bilgi/RAG belleği ekliyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/dluc/kernel-memory"}, {"id": 154, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "PIKE-RAG", "score": 7, "desc": "Uzmanlık alanına özgü bilgiyi ve gerekçelendirmeyi RAG ile birleştiriyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/PIKE-RAG"}, {"id": 155, "cat": "Güvenlik ve sistem yönetimi", "name": "Microsoft BinSkim", "score": 8, "desc": "Windows PE ve Linux ELF binary’lerini statik olarak inceleyip güvenlik ve doğruluk problemlerini raporluyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/binskim"}, {"id": 156, "cat": "Güvenlik ve sistem yönetimi", "name": "Attack Surface Analyzer", "score": 8, "desc": "Bir program kurulmadan önce ve kurulduktan sonra Windows sisteminin iki görüntüsünü alıp değişiklikleri karşılaştırıyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/AttackSurfaceAnalyzer"}, {"id": 157, "cat": "Güvenlik ve sistem yönetimi", "name": "RESTler Fuzzer", "score": 7, "desc": "API tanımından durum bilgili dayanıklılık testleri üretir.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/restler-fuzzer"}, {"id": 158, "cat": "Güvenlik ve sistem yönetimi", "name": "DevSkim", "score": 8, "desc": "Kaynak kodda tehlikeli kalıpları yakalayan security linter.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/DevSkim"}, {"id": 159, "cat": "Güvenlik ve sistem yönetimi", "name": "PyRIT", "score": 6, "desc": "LLM ve generative AI sistemlerinde risk/red-team testleri.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/PyRIT"}, {"id": 160, "cat": "Güvenlik ve sistem yönetimi", "name": "MSTICPy", "score": 7, "desc": "Tehdit istihbaratı ve güvenlik analizi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/msticpy"}, {"id": 161, "cat": "Güvenlik ve sistem yönetimi", "name": "Wassette", "score": 7, "desc": "MCP üzerinden WebAssembly bileşenlerini güvenlik odaklı çalıştıran runtime.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/wassette"}, {"id": 162, "cat": "Güvenlik ve sistem yönetimi", "name": "Security-101", "score": 7, "desc": "Eğitim/laboratuvar içeriği.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/Security-101"}, {"id": 163, "cat": "Güvenlik ve sistem yönetimi", "name": "SandboxSecurityTools", "score": 6, "desc": "Windows sandbox mekanizmalarını test eden araçlar.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/SandboxSecurityTools"}, {"id": 164, "cat": "Güvenlik ve sistem yönetimi", "name": "REST API Fuzz Testing", "score": 7, "desc": "RESTler gibi araçları CI/CD’ye bağlayan altyapı.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/rest-api-fuzz-testing"}, {"id": 165, "cat": "Bilim ve hesaplamalı kimya", "name": "MatterGen", "score": 7, "desc": "İstenen özelliklere göre yeni inorganik kristal malzemeler üreten generative model.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/mattergen"}, {"id": 166, "cat": "Bilim ve hesaplamalı kimya", "name": "MatterSim", "score": 7, "desc": "Geniş element, sıcaklık ve basınç aralıklarında atomistik sistemler için makine öğrenmesi potansiyeli.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/mattersim"}, {"id": 167, "cat": "Bilim ve hesaplamalı kimya", "name": "BioEmu", "score": 6, "desc": "Proteinlerin tek bir statik yapısını değil, denge hâlindeki olası konformasyon topluluklarını generative deep learning ile üretmeye çalışıyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/bioemu"}, {"id": 168, "cat": "Bilim ve hesaplamalı kimya", "name": "AI2BMD", "score": 6, "desc": "Biyomoleküler dinamik için öğrenilmiş potansiyeller kullanan araştırma projesi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/AI2BMD"}, {"id": 169, "cat": "Bilim ve hesaplamalı kimya", "name": "Graphormer", "score": 6, "desc": "Moleküler grafikler için genel amaçlı Transformer omurgası.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/Graphormer"}, {"id": 170, "cat": "Bilim ve hesaplamalı kimya", "name": "BiomedParse", "score": 6, "desc": "Dokuz biyomedikal görüntüleme modalitesinde nesne algılama, segmentasyon ve tanıma yapabilen foundation model.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/BiomedParse"}, {"id": 171, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "LightGBM", "score": 9, "desc": "Güçlü gradient boosting; yoğunluk descriptor veri setinde mutlaka benchmark edilebilir.", "note": "", "view": "Kısa tarama", "url": "https://github.com/lightgbm-org/LightGBM"}, {"id": 172, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "FLAML", "score": 8, "desc": "Düşük bütçeyle otomatik model/hiperparametre seçimi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/FLAML"}, {"id": 173, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "EconML", "score": 7, "desc": "Korelasyon yerine nedensel etki tahmini.", "note": "", "view": "Kısa tarama", "url": "https://github.com/py-why/EconML"}, {"id": 174, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "SynapseML", "score": 7, "desc": "Spark üzerinde dağıtık ML.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/SynapseML"}, {"id": 175, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Data Formulator", "score": 7, "desc": "Doğal dille grafik ve veri dönüşümü.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/data-formulator"}, {"id": 176, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Qlib", "score": 7, "desc": "Finansal AI ve nicel yatırım araştırması.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/qlib"}, {"id": 177, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "NNI", "score": 6, "desc": "Model ve hiperparametre aramasını otomatikleştiren araştırma aracı.", "note": "", "view": "Kısa tarama", "url": "https://github.com/microsoft/nni"}, {"id": 178, "cat": "Bilim ve hesaplamalı kimya", "name": "PhysicsNeMo", "score": 7, "desc": "Physics-AI, PDE, CFD, mesh ve bilimsel simülasyon.", "note": "", "view": "Kısa tarama", "url": "https://github.com/NVIDIA/physicsnemo"}, {"id": 179, "cat": "Bilim ve hesaplamalı kimya", "name": "Warp", "score": 8, "desc": "GPU hızlandırmalı diferansiyellenebilir fizik ve simülasyon.", "note": "", "view": "Kısa tarama", "url": "https://github.com/NVIDIA/warp"}, {"id": 180, "cat": "Bilim ve hesaplamalı kimya", "name": "BioNeMo", "score": 6, "desc": "Protein, molekül ve biyolojik foundation modelleri.", "note": "", "view": "Kısa tarama", "url": "https://github.com/NVIDIA/BioNeMo"}, {"id": 181, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "RAPIDS cuML", "score": 7, "desc": "GPU üzerinde klasik makine öğrenmesi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/NVIDIA/cuml"}, {"id": 182, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "cuGraph", "score": 7, "desc": "Çok büyük graph analizlerini GPU’da çalıştırma.", "note": "", "view": "Kısa tarama", "url": "https://github.com/rapidsai/cugraph"}, {"id": 183, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "TensorRT-LLM", "score": 7, "desc": "Yerel LLM’leri NVIDIA GPU’da hızlandırma.", "note": "", "view": "Kısa tarama", "url": "https://github.com/NVIDIA/TensorRT-LLM"}, {"id": 184, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "NeMo Retriever", "score": 7, "desc": "Belge, tablo, grafik ve görsel çıkarımı; RAG.", "note": "", "view": "Kısa tarama", "url": "https://github.com/NVIDIA/NeMo-Retriever"}, {"id": 185, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "cuOpt", "score": 7, "desc": "Optimizasyon ve çizelgeleme için GPU hızlandırmalı çözümcü.", "note": "", "view": "Kısa tarama", "url": "https://github.com/NVIDIA/cuopt"}, {"id": 186, "cat": "Video, ses ve görüntü", "name": "nvImageCodec", "score": 8, "desc": "GPU hızlandırmalı görüntü kodlama/çözme.", "note": "", "view": "Kısa tarama", "url": "https://github.com/NVIDIA/nvImageCodec"}, {"id": 187, "cat": "Bilim ve hesaplamalı kimya", "name": "MONAI", "score": 7, "desc": "Biyomedikal görüntü analizi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/Project-MONAI/MONAI"}, {"id": 188, "cat": "Güvenlik ve sistem yönetimi", "name": "garak", "score": 6, "desc": "LLM güvenlik açığı tarayıcısı.", "note": "", "view": "Kısa tarama", "url": "https://github.com/NVIDIA/garak"}, {"id": 189, "cat": "Güvenlik ve sistem yönetimi", "name": "SkillSpector", "score": 6, "desc": "Codex/Claude/MCP skill’lerini kurmadan önce güvenlik taramasından geçiriyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/NVIDIA/SkillSpector"}, {"id": 190, "cat": "Güvenlik ve sistem yönetimi", "name": "NeMo Guardrails", "score": 7, "desc": "LLM uygulamalarına davranış ve güvenlik kuralları ekliyor.", "note": "", "view": "Kısa tarama", "url": "https://github.com/NVIDIA-NeMo/Guardrails"}, {"id": 191, "cat": "Güvenlik ve sistem yönetimi", "name": "Morpheus", "score": 6, "desc": "GPU destekli siber güvenlik ve log analizi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/nv-morpheus/Morpheus"}, {"id": 192, "cat": "Bilim ve hesaplamalı kimya", "name": "CUDA Quantum", "score": 7, "desc": "GPU destekli kuantum hesaplama.", "note": "", "view": "Kısa tarama", "url": "https://github.com/NVIDIA/cuda-quantum"}, {"id": 193, "cat": "Video, ses ve görüntü", "name": "SAM 2", "score": 8, "desc": "Resim ve videoda tıklanan nesneyi segmentleme/takip etme.", "note": "", "view": "Kısa tarama", "url": "https://github.com/facebookresearch/sam2"}, {"id": 194, "cat": "Video, ses ve görüntü", "name": "Segment Anything", "score": 8, "desc": "Nokta veya kutuyla belirtilen nesnenin maskesini çıkarma.", "note": "", "view": "Kısa tarama", "url": "https://github.com/facebookresearch/segment-anything"}, {"id": 195, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "FAISS", "score": 8, "desc": "Milyarlarca embedding içinde hızlı benzerlik araması.", "note": "", "view": "Kısa tarama", "url": "https://github.com/facebookresearch/faiss"}, {"id": 196, "cat": "Video, ses ve görüntü", "name": "DINOv2", "score": 8, "desc": "Güçlü görüntü embedding’leri.", "note": "", "view": "Kısa tarama", "url": "https://github.com/facebookresearch/dinov2"}, {"id": 197, "cat": "Video, ses ve görüntü", "name": "Detectron2", "score": 7, "desc": "Nesne algılama ve segmentasyon.", "note": "", "view": "Kısa tarama", "url": "https://github.com/facebookresearch/detectron2"}, {"id": 198, "cat": "Video, ses ve görüntü", "name": "AudioCraft", "score": 7, "desc": "Müzik ve ses üretimi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/facebookresearch/audiocraft"}, {"id": 199, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Prophet", "score": 8, "desc": "Mevsimsellik içeren zaman serisi tahmini.", "note": "", "view": "Kısa tarama", "url": "https://github.com/meta/prophet"}, {"id": 200, "cat": "Güvenlik ve sistem yönetimi", "name": "Infer", "score": 8, "desc": "Java, C/C++, Objective-C için statik hata analizi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/meta/infer"}, {"id": 201, "cat": "Video, ses ve görüntü", "name": "Zstandard", "score": 9, "desc": "Çok hızlı sıkıştırma.", "note": "", "view": "Kısa tarama", "url": "https://github.com/meta/zstd"}, {"id": 202, "cat": "PDF, belgeler ve görsel araçlar", "name": "Lexical", "score": 8, "desc": "Genişletilebilir browser metin editörü.", "note": "", "view": "Kısa tarama", "url": "https://github.com/meta/lexical"}, {"id": 203, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Transformers", "score": 9, "desc": "Binlerce metin, görüntü, ses ve multimodal modelin ortak çalıştırma çatısı.", "note": "", "view": "Kısa tarama", "url": "https://github.com/huggingface/transformers"}, {"id": 204, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Transformers.js", "score": 9, "desc": "Modelleri doğrudan tarayıcıda çalıştırma.", "note": "", "view": "Kısa tarama", "url": "https://github.com/huggingface/transformers.js"}, {"id": 205, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Diffusers", "score": 8, "desc": "Görüntü, video ve ses diffusion modelleri.", "note": "", "view": "Kısa tarama", "url": "https://github.com/huggingface/diffusers"}, {"id": 206, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Datasets", "score": 8, "desc": "Büyük veri kümelerini yükleme ve işleme.", "note": "", "view": "Kısa tarama", "url": "https://github.com/huggingface/datasets"}, {"id": 207, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Tokenizers", "score": 8, "desc": "Çok hızlı tokenizer altyapısı.", "note": "", "view": "Kısa tarama", "url": "https://github.com/huggingface/tokenizers"}, {"id": 208, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Safetensors", "score": 9, "desc": "Model ağırlıklarını güvenli ve hızlı saklama.", "note": "", "view": "Kısa tarama", "url": "https://github.com/safetensors/safetensors"}, {"id": 209, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "PEFT", "score": 8, "desc": "LoRA gibi düşük maliyetli model fine-tuning yöntemleri.", "note": "", "view": "Kısa tarama", "url": "https://github.com/huggingface/peft"}, {"id": 210, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Candle", "score": 8, "desc": "Rust ile hafif ML inference.", "note": "", "view": "Kısa tarama", "url": "https://github.com/huggingface/candle"}, {"id": 211, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Smolagents", "score": 8, "desc": "Küçük, kod odaklı AI agent altyapısı.", "note": "", "view": "Kısa tarama", "url": "https://github.com/huggingface/smolagents"}, {"id": 212, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "LeRobot", "score": 6, "desc": "Robotik modeller, veri setleri ve eğitim sistemleri.", "note": "", "view": "Kısa tarama", "url": "https://github.com/huggingface/lerobot"}, {"id": 213, "cat": "Bilim ve hesaplamalı kimya", "name": "AlphaFold", "score": 7, "desc": "Protein yapı tahmini.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google-deepmind/alphafold"}, {"id": 214, "cat": "Bilim ve hesaplamalı kimya", "name": "AlphaFold 3", "score": 7, "desc": "Biyomoleküler kompleks yapılarının tahmini için araştırma yazılımı; kullanım koşulları ayrıca incelenmeli.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google-deepmind/alphafold3"}, {"id": 215, "cat": "Bilim ve hesaplamalı kimya", "name": "MuJoCo", "score": 8, "desc": "Temas ve eklem dinamikleri içeren fizik simülatörü.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google-deepmind/mujoco"}, {"id": 216, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "OpenSpiel", "score": 6, "desc": "Oyun teorisi, çok ajanlı RL ve planlama.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google-deepmind/open_spiel"}, {"id": 217, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Graph Nets", "score": 6, "desc": "Graph neural network bileşenleri.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google-deepmind/graph_nets"}, {"id": 218, "cat": "Bilim ve hesaplamalı kimya", "name": "AlphaGeometry", "score": 6, "desc": "Geometri problemi çözen AI sistemi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google-deepmind/alphageometry"}, {"id": 219, "cat": "Bilim ve hesaplamalı kimya", "name": "WeatherNext", "score": 6, "desc": "Hava tahmini için makine öğrenmesi araştırmaları.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google-deepmind/weathernext"}, {"id": 220, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Acme", "score": 6, "desc": "Reinforcement learning araştırma çatısı.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google-deepmind/acme"}, {"id": 221, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Dopamine", "score": 6, "desc": "Hızlı RL deneyi geliştirme.", "note": "", "view": "Kısa tarama", "url": "https://github.com/google/dopamine"}, {"id": 222, "cat": "PDF, belgeler ve görsel araçlar", "name": "Apache Tika", "score": 9, "desc": "Binden fazla dosya türünden metin ve metadata çıkarır.", "note": "", "view": "Kısa tarama", "url": "https://github.com/apache/tika"}, {"id": 223, "cat": "PDF, belgeler ve görsel araçlar", "name": "PDFBox", "score": 8, "desc": "PDF oluşturma, düzenleme, metin çıkarma ve imza.", "note": "", "view": "Kısa tarama", "url": "https://github.com/apache/pdfbox"}, {"id": 224, "cat": "PDF, belgeler ve görsel araçlar", "name": "Apache POI", "score": 8, "desc": "Word, Excel ve PowerPoint dosyalarını işleme.", "note": "", "view": "Kısa tarama", "url": "https://github.com/apache/poi"}, {"id": 225, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Apache ECharts", "score": 9, "desc": "Browser’da interaktif grafikler.", "note": "", "view": "Kısa tarama", "url": "https://github.com/apache/echarts"}, {"id": 226, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Apache Superset", "score": 8, "desc": "Veri keşfi ve dashboard.", "note": "", "view": "Kısa tarama", "url": "https://github.com/apache/superset"}, {"id": 227, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Apache Arrow", "score": 9, "desc": "Büyük sütun tabanlı veri tablolarını hızlı işleme.", "note": "", "view": "Kısa tarama", "url": "https://github.com/apache/arrow"}, {"id": 228, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Apache Parquet", "score": 8, "desc": "Analitik veri dosya formatı.", "note": "", "view": "Kısa tarama", "url": "https://github.com/apache/parquet-format"}, {"id": 229, "cat": "PDF, belgeler ve görsel araçlar", "name": "Apache OpenNLP", "score": 7, "desc": "Metin işleme ve NLP.", "note": "", "view": "Kısa tarama", "url": "https://github.com/apache/opennlp"}, {"id": 230, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Apache Jena", "score": 7, "desc": "RDF, semantic web ve knowledge graph.", "note": "", "view": "Kısa tarama", "url": "https://github.com/apache/jena"}, {"id": 231, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Apache Airflow", "score": 8, "desc": "Veri/hesaplama iş akışı otomasyonu.", "note": "", "view": "Kısa tarama", "url": "https://github.com/apache/airflow"}, {"id": 232, "cat": "PDF, belgeler ve görsel araçlar", "name": "PDF.js", "score": 9, "desc": "PDF’yi tarayıcıda görüntüleme ve metin katmanını okuma.", "note": "", "view": "Kısa tarama", "url": "https://github.com/mozilla/pdf.js"}, {"id": 233, "cat": "PDF, belgeler ve görsel araçlar", "name": "Readability", "score": 9, "desc": "Web sayfasından ana makaleyi çıkarıp reklam/menü kalabalığını temizleme.", "note": "", "view": "Kısa tarama", "url": "https://github.com/mozilla/readability"}, {"id": 234, "cat": "Video, ses ve görüntü", "name": "mozjpeg", "score": 8, "desc": "Daha verimli JPEG sıkıştırma.", "note": "", "view": "Kısa tarama", "url": "https://github.com/mozilla/mozjpeg"}, {"id": 235, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "sccache", "score": 7, "desc": "C/C++/Rust derlemelerini cache ile hızlandırma.", "note": "", "view": "Kısa tarama", "url": "https://github.com/mozilla/sccache"}, {"id": 236, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "Nunjucks", "score": 8, "desc": "Jinja benzeri JavaScript şablon motoru.", "note": "", "view": "Kısa tarama", "url": "https://github.com/mozilla/nunjucks"}, {"id": 237, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "UniFFI", "score": 7, "desc": "Rust kütüphanelerini farklı dillere bağlama.", "note": "", "view": "Kısa tarama", "url": "https://github.com/mozilla/uniffi-rs"}, {"id": 238, "cat": "Video, ses ve görüntü", "name": "Netflix VMAF", "score": 9, "desc": "Sıkıştırılmış videonun algısal kalitesini ölçer. Sadece piksel farkına bakmaz; insanın görüntü kalitesini nasıl algıladığına yaklaşmaya çalışır.", "note": "", "view": "Kısa tarama", "url": "https://github.com/Netflix/vmaf"}, {"id": 239, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Metaflow", "score": 8, "desc": "ML ve veri bilimi iş akışları.", "note": "", "view": "Kısa tarama", "url": "https://github.com/Netflix/metaflow"}, {"id": 240, "cat": "Güvenlik ve sistem yönetimi", "name": "Chaos Monkey", "score": 6, "desc": "Sistem bileşenlerini kasıtlı bozup dayanıklılığı sınama.", "note": "", "view": "Kısa tarama", "url": "https://github.com/Netflix/chaosmonkey"}, {"id": 241, "cat": "Güvenlik ve sistem yönetimi", "name": "Zuul", "score": 6, "desc": "API gateway.", "note": "", "view": "Kısa tarama", "url": "https://github.com/Netflix/zuul"}, {"id": 242, "cat": "Güvenlik ve sistem yönetimi", "name": "Polly.js", "score": 6, "desc": "HTTP isteklerini kaydetme ve yeniden oynatma.", "note": "", "view": "Kısa tarama", "url": "https://github.com/Netflix/pollyjs"}, {"id": 243, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "H3", "score": 9, "desc": "Dünyayı hiyerarşik altıgen hücrelere bölen coğrafi indeks.", "note": "", "view": "Kısa tarama", "url": "https://github.com/uber/h3"}, {"id": 244, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "deck.gl", "score": 8, "desc": "Büyük coğrafi veri kümelerini WebGL ile görselleştirme.", "note": "", "view": "Kısa tarama", "url": "https://github.com/visgl/deck.gl"}, {"id": 245, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "kepler.gl", "score": 8, "desc": "Büyük coğrafi veriler için harita uygulaması.", "note": "", "view": "Kısa tarama", "url": "https://github.com/keplergl/kepler.gl"}, {"id": 246, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Jaeger", "score": 8, "desc": "Dağıtık sistem tracing.", "note": "", "view": "Kısa tarama", "url": "https://github.com/jaegertracing/jaeger"}, {"id": 247, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Cadence", "score": 7, "desc": "Uzun süreli ve hata toleranslı iş akışları.", "note": "", "view": "Kısa tarama", "url": "https://github.com/cadence-workflow/cadence"}, {"id": 248, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Ludwig", "score": 7, "desc": "Konfigürasyonla model eğitme sistemi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/ludwig-ai/ludwig"}, {"id": 249, "cat": "Video, ses ve görüntü", "name": "Lottie Web", "score": 8, "desc": "After Effects animasyonlarını web’de oynatır.", "note": "", "view": "Kısa tarama", "url": "https://github.com/airbnb/lottie-web"}, {"id": 250, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Visx", "score": 7, "desc": "React tabanlı veri görselleştirme bileşenleri.", "note": "", "view": "Kısa tarama", "url": "https://github.com/airbnb/visx"}, {"id": 251, "cat": "Yayıncılık, SEO ve ürün altyapısı", "name": "JavaScript Style Guide", "score": 8, "desc": "Kod kalitesi rehberi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/airbnb/javascript"}, {"id": 252, "cat": "PDF, belgeler ve görsel araçlar", "name": "Knowledge Repo", "score": 7, "desc": "Veri bilimcilerin analizlerini paylaşma sistemi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/airbnb/knowledge-repo"}, {"id": 253, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "ts-migrate", "score": 7, "desc": "JavaScript projelerini TypeScript’e taşıma.", "note": "", "view": "Kısa tarama", "url": "https://github.com/airbnb/ts-migrate"}, {"id": 254, "cat": "Video, ses ve görüntü", "name": "Whisper", "score": 9, "desc": "Çok dilli konuşmadan metne dönüştürme.", "note": "", "view": "Kısa tarama", "url": "https://github.com/openai/whisper"}, {"id": 255, "cat": "Video, ses ve görüntü", "name": "CLIP", "score": 7, "desc": "Metin–görüntü ve görüntü–görüntü benzerliği.", "note": "", "view": "Kısa tarama", "url": "https://github.com/openai/CLIP"}, {"id": 256, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "tiktoken", "score": 9, "desc": "Hızlı token hesaplama.", "note": "", "view": "Kısa tarama", "url": "https://github.com/openai/tiktoken"}, {"id": 257, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Evals", "score": 8, "desc": "AI sistemlerinin değerlendirilmesi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/openai/evals"}, {"id": 258, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Triton", "score": 7, "desc": "GPU kernel geliştirme.", "note": "", "view": "Kısa tarama", "url": "https://github.com/triton-lang/triton"}, {"id": 259, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Spinning Up", "score": 7, "desc": "Reinforcement learning eğitimi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/openai/spinningup"}, {"id": 260, "cat": "Veri, harita ve tarayıcı altyapısı", "name": "Gym", "score": 6, "desc": "RL ortamlarının eski temel deposu; güncel ekosistem artık Farama/Gymnasium tarafında.", "note": "", "view": "Kısa tarama", "url": "https://github.com/openai/gym"}, {"id": 261, "cat": "Yapay zekâ ve geliştirici ajanları", "name": "Skills", "score": 7, "desc": "Codex için skill kataloğu.", "note": "", "view": "Kısa tarama", "url": "https://github.com/openai/skills"}, {"id": 262, "cat": "Güvenlik ve sistem yönetimi", "name": "OWASP ZAP", "score": 8, "desc": "Web uygulaması güvenlik tarayıcısı.", "note": "", "view": "Kısa tarama", "url": "https://github.com/zaproxy/zaproxy"}, {"id": 263, "cat": "Güvenlik ve sistem yönetimi", "name": "Dependency-Check", "score": 8, "desc": "Bağımlılıklardaki CVE’leri tespit eder.", "note": "", "view": "Kısa tarama", "url": "https://github.com/dependency-check/DependencyCheck"}, {"id": 264, "cat": "Güvenlik ve sistem yönetimi", "name": "Dependency-Track", "score": 8, "desc": "SBOM ve yazılım tedarik zinciri riski.", "note": "", "view": "Kısa tarama", "url": "https://github.com/DependencyTrack/dependency-track"}, {"id": 265, "cat": "Güvenlik ve sistem yönetimi", "name": "Amass", "score": 6, "desc": "Saldırı yüzeyi ve domain varlık keşfi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/owasp-amass/amass"}, {"id": 266, "cat": "Güvenlik ve sistem yönetimi", "name": "Juice Shop", "score": 7, "desc": "Bilerek zayıf bırakılmış güvenlik eğitim uygulaması.", "note": "", "view": "Kısa tarama", "url": "https://github.com/juice-shop/juice-shop"}, {"id": 267, "cat": "Güvenlik ve sistem yönetimi", "name": "Cheat Sheet Series", "score": 9, "desc": "Güvenli geliştirme rehberleri.", "note": "", "view": "Kısa tarama", "url": "https://github.com/OWASP/CheatSheetSeries"}, {"id": 268, "cat": "Güvenlik ve sistem yönetimi", "name": "Web Security Testing Guide", "score": 8, "desc": "Web pentest metodolojisi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/OWASP/wstg"}, {"id": 269, "cat": "Bilim ve hesaplamalı kimya", "name": "RDKit", "score": 9, "desc": "Cheminformatics, descriptor, fingerprint, substructure.", "note": "", "view": "Kısa tarama", "url": "https://github.com/rdkit/rdkit"}, {"id": 270, "cat": "Bilim ve hesaplamalı kimya", "name": "OpenMM", "score": 9, "desc": "GPU moleküler dinamik.", "note": "", "view": "Kısa tarama", "url": "https://github.com/openmm/openmm"}, {"id": 271, "cat": "Bilim ve hesaplamalı kimya", "name": "Open Babel", "score": 9, "desc": "Kimyasal format dönüşümü.", "note": "", "view": "Kısa tarama", "url": "https://github.com/openbabel/openbabel"}, {"id": 272, "cat": "Bilim ve hesaplamalı kimya", "name": "ASE", "score": 8, "desc": "Atomistik simülasyon arayüzü.", "note": "", "view": "Kısa tarama", "url": "https://gitlab.com/ase/ase"}, {"id": 273, "cat": "Bilim ve hesaplamalı kimya", "name": "PySCF", "score": 8, "desc": "Ab initio kuantum kimyası.", "note": "", "view": "Kısa tarama", "url": "https://github.com/pyscf/pyscf"}, {"id": 274, "cat": "Bilim ve hesaplamalı kimya", "name": "Psi4", "score": 8, "desc": "Elektronik yapı hesaplamaları.", "note": "", "view": "Kısa tarama", "url": "https://github.com/psi4/psi4"}, {"id": 275, "cat": "Bilim ve hesaplamalı kimya", "name": "DeepChem", "score": 7, "desc": "Kimya/biyoloji için ML.", "note": "", "view": "Kısa tarama", "url": "https://github.com/deepchem/deepchem"}, {"id": 276, "cat": "Bilim ve hesaplamalı kimya", "name": "MDAnalysis", "score": 8, "desc": "MD trajectory analizi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/MDAnalysis/mdanalysis"}, {"id": 277, "cat": "Bilim ve hesaplamalı kimya", "name": "PLUMED", "score": 8, "desc": "Enhanced sampling ve collective variables.", "note": "", "view": "Kısa tarama", "url": "https://github.com/plumed/plumed2"}, {"id": 278, "cat": "Bilim ve hesaplamalı kimya", "name": "LAMMPS", "score": 9, "desc": "Büyük ölçekli atomistik MD.", "note": "", "view": "Kısa tarama", "url": "https://github.com/lammps/lammps"}, {"id": 279, "cat": "Bilim ve hesaplamalı kimya", "name": "GROMACS", "score": 9, "desc": "Yüksek performanslı biyomoleküler MD.", "note": "", "view": "Kısa tarama", "url": "https://gitlab.com/gromacs/gromacs"}, {"id": 280, "cat": "Bilim ve hesaplamalı kimya", "name": "pymatgen", "score": 8, "desc": "Malzeme ve kristal yapı analizi.", "note": "", "view": "Kısa tarama", "url": "https://github.com/materialsproject/pymatgen"}, {"id": 281, "cat": "Bilim ve hesaplamalı kimya", "name": "OpenFF Toolkit", "score": 8, "desc": "Modern force-field parametrizasyonu.", "note": "", "view": "Kısa tarama", "url": "https://github.com/openforcefield/openff-toolkit"}];
+
+    const state = {
+      search: '',
+      category: 'all',
+      score: 'all',
+      view: 'all',
+      onlyNotes: false,
+      sortKey: 'score',
+      sortDir: 'desc',
+      compact: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // Theme
+    function initTheme() {
+      const saved = localStorage.getItem('ak_table_theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      applyTheme(saved || (prefersLight ? 'light' : 'dark'));
+    }
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ak_table_theme', theme);
+      $('btnTheme').textContent = theme === 'dark' ? '☀ Aydınlık' : '☾ Karanlık';
+    }
+    $('btnTheme').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function normTr(str) {
+      return String(str).toLocaleLowerCase('tr');
+    }
+
+    function highlightText(rawText, terms) {
+      const safe = escapeHtml(rawText);
+      if (!terms || terms.length === 0) return safe;
+      const pattern = terms.map(escapeRegExp).filter(Boolean).join('|');
+      if (!pattern) return safe;
+      const re = new RegExp(`(${pattern})`, 'gi');
+      return safe.replace(re, '<mark>$1</mark>');
+    }
+
+    function formatNote(note, terms) {
+      if (!note) return '—';
+      const parts = String(note).split(/(https?:\/\/[^\s]+)/g);
+      return parts.map((part) => {
+        if (/^https?:\/\//.test(part)) {
+          const clean = part.replace(/[.,;)]+$/, '');
+          const trail = part.slice(clean.length);
+          return `<a href="${escapeHtml(clean)}" target="_blank" rel="noopener noreferrer">${escapeHtml(clean)}</a>${escapeHtml(trail)}`;
+        }
+        return highlightText(part, terms);
+      }).join('');
+    }
+
+    function getHostLabel(url) {
+      try {
+        const u = new URL(url);
+        const h = u.hostname.replace(/^www\./, '');
+        if (h === 'github.com') {
+          const parts = u.pathname.split('/').filter(Boolean);
+          return parts.length >= 2 ? `${parts[0]}/${parts[1]}` : 'github.com';
+        }
+        return h + u.pathname.replace(/\/$/, '');
+      } catch {
+        return 'kaynak';
+      }
+    }
+
+    function getScoreClass(score) {
+      if (score >= 9) return 'score-9';
+      if (score === 8) return 'score-8';
+      if (score === 7) return 'score-7';
+      return 'score-low';
+    }
+
+    function buildCategoryPills() {
+      const counts = new Map();
+      for (const p of PROJECTS) {
+        counts.set(p.cat, (counts.get(p.cat) || 0) + 1);
+      }
+      const wrap = $('catPills');
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'pill active';
+      allBtn.dataset.cat = 'all';
+      allBtn.innerHTML = `Tümü <span class="pill-count">${PROJECTS.length}</span>`;
+      wrap.appendChild(allBtn);
+
+      for (const [cat, count] of counts.entries()) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill';
+        btn.dataset.cat = cat;
+        btn.innerHTML = `${escapeHtml(cat)} <span class="pill-count">${count}</span>`;
+        wrap.appendChild(btn);
+      }
+
+      wrap.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pill');
+        if (!btn) return;
+        state.category = btn.dataset.cat;
+        updatePillActive();
+        render();
+      });
+    }
+
+    function updatePillActive() {
+      document.querySelectorAll('#catPills .pill').forEach((el) => {
+        el.classList.toggle('active', el.dataset.cat === state.category);
+      });
+    }
+
+    function getSearchTerms() {
+      const q = state.search.trim();
+      if (!q) return [];
+      return q.split(/\s+/).filter(Boolean);
+    }
+
+    function getFiltered() {
+      const rawTerms = getSearchTerms();
+      const normTerms = rawTerms.map(normTr);
+
+      let list = PROJECTS.filter((p) => {
+        if (state.category !== 'all' && p.cat !== state.category) return false;
+        if (state.view !== 'all' && p.view !== state.view) return false;
+        if (state.onlyNotes && !p.note) return false;
+
+        if (state.score === '9' && p.score !== 9) return false;
+        if (state.score === '8' && p.score < 8) return false;
+        if (state.score === '7' && p.score < 7) return false;
+        if (state.score === '6down' && p.score > 6) return false;
+
+        if (normTerms.length > 0) {
+          const hay = normTr(`${p.name} ${p.cat} ${p.desc} ${p.note} ${p.url}`);
+          for (const t of normTerms) {
+            if (!hay.includes(t)) return false;
+          }
+        }
+        return true;
+      });
+
+      const dir = state.sortDir === 'asc' ? 1 : -1;
+      list.sort((a, b) => {
+        if (state.sortKey === 'score') {
+          return (a.score - b.score) * dir || a.name.localeCompare(b.name, 'tr');
+        }
+        if (state.sortKey === 'name') {
+          return a.name.localeCompare(b.name, 'tr') * dir;
+        }
+        if (state.sortKey === 'cat') {
+          return a.cat.localeCompare(b.cat, 'tr') * dir || (b.score - a.score) || a.name.localeCompare(b.name, 'tr');
+        }
+        if (state.sortKey === 'view') {
+          return a.view.localeCompare(b.view, 'tr') * dir || (b.score - a.score) || a.name.localeCompare(b.name, 'tr');
+        }
+        return 0;
+      });
+
+      return list;
+    }
+
+    function isFiltered() {
+      return (
+        state.search.trim() !== '' ||
+        state.category !== 'all' ||
+        state.score !== 'all' ||
+        state.view !== 'all' ||
+        state.onlyNotes
+      );
+    }
+
+    function syncSortSelect() {
+      const val = `${state.sortKey}:${state.sortDir}`;
+      const sel = $('sortSelect');
+      const exists = Array.from(sel.options).some((o) => o.value === val);
+      if (exists) sel.value = val;
+    }
+
+    function toggleColumnSort(key) {
+      if (state.sortKey === key) {
+        state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        state.sortKey = key;
+        state.sortDir = key === 'score' ? 'desc' : 'asc';
+      }
+      syncSortSelect();
+      render();
+    }
+
+    function sortArrowHtml(key) {
+      if (state.sortKey !== key) return '<span class="sort-arrow">⇅</span>';
+      return `<span class="sort-arrow">${state.sortDir === 'asc' ? '▲' : '▼'}</span>`;
+    }
+
+    function render() {
+      const list = getFiltered();
+      const terms = getSearchTerms();
+      const area = $('resultsArea');
+
+      $('statTotal').textContent = list.length;
+      const reviewCount = list.filter((p) => p.view === 'İnceleme / karşılaştırma').length;
+      $('statReview').textContent = reviewCount;
+      const avg = list.length ? (list.reduce((s, p) => s + p.score, 0) / list.length).toFixed(1) : '0.0';
+      $('statAvg').textContent = avg;
+
+      $('resultMeta').innerHTML = `<strong>${list.length}</strong> / ${PROJECTS.length} proje listeleniyor`;
+      $('btnReset').style.display = isFiltered() ? 'inline-flex' : 'none';
+
+      if (list.length === 0) {
+        area.innerHTML = `
+          <div class="empty-state">
+            <h3>Eşleşen proje bulunamadı</h3>
+            <p>Arama terimini kısaltmayı veya aktif filtreleri sıfırlamayı deneyebilirsin.</p>
+            <button class="btn btn-primary" type="button" id="emptyReset">Tüm Projeleri Göster</button>
+          </div>
+        `;
+        $('emptyReset').addEventListener('click', resetFilters);
+        return;
+      }
+
+      const rows = list.map((p, idx) => {
+        const isReview = p.view === 'İnceleme / karşılaştırma';
+        return `
+          <tr>
+            <td class="col-idx">${idx + 1}</td>
+            <td class="col-name">
+              <a class="proj-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+                <span>${highlightText(p.name, terms)}</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+              <div class="host-sub" title="${escapeHtml(p.url)}">${escapeHtml(getHostLabel(p.url))}</div>
+            </td>
+            <td class="col-score">
+              <span class="score-badge ${getScoreClass(p.score)}">${p.score}/10</span>
+            </td>
+            <td class="col-cat">
+              <span class="cat-chip" data-filter-cat="${escapeHtml(p.cat)}" title="Bu kategoriye filtrele">${escapeHtml(p.cat)}</span>
+            </td>
+            <td class="col-desc">${highlightText(p.desc, terms)}</td>
+            <td class="col-note">${formatNote(p.note, terms)}</td>
+            <td class="col-view">
+              <span class="tag ${isReview ? 'tag-review' : 'tag-scan'}">${escapeHtml(p.view)}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      area.innerHTML = `
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="${state.compact ? 'compact' : ''}">
+              <thead>
+                <tr>
+                  <th class="col-idx">#</th>
+                  <th class="sortable ${state.sortKey === 'name' ? 'sort-active' : ''}" data-sort="name">Proje ${sortArrowHtml('name')}</th>
+                  <th class="sortable col-score ${state.sortKey === 'score' ? 'sort-active' : ''}" data-sort="score">Puan ${sortArrowHtml('score')}</th>
+                  <th class="sortable ${state.sortKey === 'cat' ? 'sort-active' : ''}" data-sort="cat">Kategori ${sortArrowHtml('cat')}</th>
+                  <th>Ne yapıyor?</th>
+                  <th>Pratik not</th>
+                  <th class="sortable ${state.sortKey === 'view' ? 'sort-active' : ''}" data-sort="view">Bakış ${sortArrowHtml('view')}</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      // Bind header sort clicks
+      area.querySelectorAll('th.sortable').forEach((th) => {
+        th.addEventListener('click', () => toggleColumnSort(th.dataset.sort));
+      });
+
+      // Clicking a category chip filters by that category
+      area.querySelectorAll('.cat-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const cat = chip.dataset.filterCat;
+          state.category = state.category === cat ? 'all' : cat;
+          updatePillActive();
+          render();
+        });
+      });
+    }
+
+    function resetFilters() {
+      state.search = '';
+      state.category = 'all';
+      state.score = 'all';
+      state.view = 'all';
+      state.onlyNotes = false;
+      $('searchInput').value = '';
+      $('scoreFilter').value = 'all';
+      $('viewFilter').value = 'all';
+      $('onlyNotes').checked = false;
+      updatePillActive();
+      render();
+    }
+
+    function exportCsv() {
+      const list = getFiltered();
+      const headers = ['Kategori', 'Proje', 'Puan (10)', 'Açıklama', 'Pratik not', 'Bakış', 'Kaynak'];
+      const esc = (v) => `"${String(v).replace(/"/g, '""')}"`;
+      const lines = [headers.map(esc).join(',')];
+      for (const p of list) {
+        lines.push([p.cat, p.name, p.score, p.desc, p.note, p.view, p.url].map(esc).join(','));
+      }
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = isFiltered() ? 'PROJELER_tablo_filtrelenmis.csv' : 'PROJELER_tablo.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function openModal(id) { $(id).classList.add('open'); }
+    function closeModal(id) { $(id).classList.remove('open'); }
+
+    // Events
+    $('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      render();
+    });
+    $('scoreFilter').addEventListener('change', (e) => {
+      state.score = e.target.value;
+      render();
+    });
+    $('viewFilter').addEventListener('change', (e) => {
+      state.view = e.target.value;
+      render();
+    });
+    $('sortSelect').addEventListener('change', (e) => {
+      const [key, dir] = e.target.value.split(':');
+      state.sortKey = key;
+      state.sortDir = dir;
+      render();
+    });
+    $('onlyNotes').addEventListener('change', (e) => {
+      state.onlyNotes = e.target.checked;
+      render();
+    });
+    $('btnReset').addEventListener('click', resetFilters);
+    $('btnCsv').addEventListener('click', exportCsv);
+
+    $('densityNormal').addEventListener('click', () => {
+      state.compact = false;
+      $('densityNormal').classList.add('active');
+      $('densityCompact').classList.remove('active');
+      render();
+    });
+    $('densityCompact').addEventListener('click', () => {
+      state.compact = true;
+      $('densityCompact').classList.add('active');
+      $('densityNormal').classList.remove('active');
+      render();
+    });
+
+    $('btnContrib').addEventListener('click', () => openModal('modalContrib'));
+    $('btnContribFooter').addEventListener('click', () => openModal('modalContrib'));
+    $('btnScope').addEventListener('click', () => openModal('modalScope'));
+
+    document.querySelectorAll('.modal-close').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll('.modal-backdrop').forEach((bg) => {
+      bg.addEventListener('click', (e) => {
+        if (e.target === bg) bg.classList.remove('open');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== $('searchInput') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        $('searchInput').focus();
+      } else if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+      }
+    });
+
+    initTheme();
+    buildCategoryPills();
+    render();
+  </script>
+</body>
+</html>
