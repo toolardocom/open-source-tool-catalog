@@ -10,24 +10,26 @@
 </head>
 <body><main>
 <h1>Toolardo — Privacy Policy</h1>
-<p><strong>Version: 2026-12-17.3</strong><br>
+<p><strong>Version: 2026-12-17.4</strong><br>
 <strong>Last updated: December 17, 2026</strong></p>
 <h2>1. Our Approach to Privacy</h2>
-<p>Toolardo (toolardo.com) is an independent software platform providing online tools for personal, professional, academic, and scientific use.</p>
+<p>Toolardo (<a href="https://toolardo.com/">toolardo.com</a>) is an independent software platform providing online tools for personal, professional, academic, and scientific use.</p>
 <p>One of Toolardo&#39;s fundamental design principles is to give users as much control over their data as possible. Wherever technically feasible, our tools are designed to perform operations directly on the user&#39;s device rather than on remote servers, following a Privacy by Design approach.</p>
 <p>Data minimization, local processing, and the protection of user privacy are core priorities in the development of our platform.</p>
+<p>Toolardo does not currently display advertisements, require paid subscriptions, or operate dedicated behavioral visitor tracking systems.</p>
 <h2>2. Local Data Processing and File Privacy</h2>
 <p>The majority of Toolardo&#39;s tools use a browser-based architecture known as Client-Side Processing.</p>
 <p>For tools operating locally:</p>
 <ul>
-<li>Files selected by users are not uploaded to Toolardo servers.</li>
+<li>Files selected by users are not uploaded to Toolardo servers for processing.</li>
 <li>Documents, images, audio, video, databases, and other file contents are processed directly on the user&#39;s device.</li>
 <li>Processing results are generated within the user&#39;s browser.</li>
-<li>File contents are not stored in a centralized database.</li>
+<li>File contents are not stored in a centralized Toolardo database.</li>
 <li>Users are not required to create personal accounts to access these tools.</li>
 </ul>
-<p>Certain tools require network communication as an inherent part of their functionality. These exceptions are described below and are distinct from Toolardo&#39;s locally operating document, image, media, and data processing tools.</p>
+<p><strong>Network communication is not synonymous with file uploading.</strong></p>
 <p>Downloading software libraries, WebAssembly modules, artificial intelligence models, fonts, or other resources required for local processing does not, by itself, constitute an upload of user files.</p>
+<p>Certain tools require network communication as an inherent part of their functionality. These operations are distinct from Toolardo&#39;s locally operating document, image, media, and data processing tools.</p>
 <h3>2.1. DOI Metadata and Citation Verification</h3>
 <p>The <a href="https://toolardo.com/tr/tools/doi-metadata-lookup">DOI Metadata Lookup</a> sends the DOI entered by the user to Toolardo to retrieve bibliographic information.</p>
 <p>To resolve the DOI and obtain metadata, the identifier may also be transmitted to <a href="https://doi.org/">doi.org</a> or the relevant bibliographic metadata provider.</p>
@@ -54,26 +56,42 @@
 <p>These services may include currency conversion, cryptocurrency exchange rates, financial market data retrieval, and economic statistics.</p>
 <p>Depending on the selected service, financial symbols, currency pairs, requested date ranges, time intervals, and other necessary query parameters may be transmitted to relevant data providers.</p>
 <p>External data providers may include Binance, Coinbase, Kraken, OKX, Bybit, the World Bank, and other relevant financial or economic information services.</p>
+<p>Depending on the selected tool, requests may be initiated directly from the user&#39;s browser or through Toolardo&#39;s server-side infrastructure.</p>
+<p>Cryptocurrency market data and exchange quotes may be retrieved directly from exchange APIs, while certain currency exchange rates and economic datasets may be retrieved through Toolardo servers.</p>
 <p>Where supported by the tool&#39;s architecture, calculations and analysis using the retrieved data are performed locally within the user&#39;s browser.</p>
 <h3>2.4. Peer-to-Peer Communication Services</h3>
 <p>Toolardo provides certain communication tools designed to transfer files or messages between participating devices using peer-to-peer technologies.</p>
 <p>Unlike local file processing tools, the intended purpose of these services is to transmit user-selected information to another participant.</p>
-<p>These services may use WebRTC, PeerJS, signaling services, STUN servers, TURN relay infrastructure, and related connection technologies.</p>
+<p>These services may use WebRTC, PeerJS signaling infrastructure, Google STUN services, and related connection technologies.</p>
 <p>Technical connection information, including IP addresses and connection identifiers, may be processed by the infrastructure required to establish and maintain these connections.</p>
-<p>Where a direct peer-to-peer connection cannot be established, encrypted WebRTC traffic may pass through relay infrastructure.</p>
+<p>For direct peer-to-peer file transfers, file contents are transmitted between participating devices rather than being uploaded to a centralized Toolardo file storage server.</p>
+<p>If relay infrastructure is introduced or required by a particular communication configuration, encrypted communication traffic may pass through the relevant relay infrastructure.</p>
 <p>Users should only transfer information to recipients they know and trust.</p>
 <h3>2.5. QFOLD and Molecular Library Services</h3>
-<p>QFOLD and associated molecular library tools use server-side resources for molecular library-related operations.</p>
-<p>Communication with our servers is limited to the molecular library data required for these operations.</p>
-<p>Other processing functions designated as client-side are performed locally within the user&#39;s browser.</p>
-<p>Server communication associated with molecular library operations should not be interpreted as the remote processing of all molecular data or files handled by locally operating tools.</p>
+<p>Unlike Toolardo&#39;s locally operating molecular processing tools, <a href="https://qfold.biochemoinfo.com/">QFOLD</a> performs computational molecular screening using server-side infrastructure operated through BioChemoInfo and RackNerd.</p>
+<p>User-provided reference molecule names, SMILES strings, molecular library files, and screening parameters are transmitted to our computational infrastructure to perform the requested calculations.</p>
+<p>QFOLD generates temporary computational result files for display and download.</p>
+<p>Temporary CSV result files are subject to an automatic cleanup mechanism that removes files older than 60 minutes when the application executes its cleanup routine. The actual deletion time may depend on application activity.</p>
+<p>The QFOLD usage database is designed to maintain operational records rather than a permanent repository of submitted molecular structures or molecular libraries.</p>
+<p>Operational records may include:</p>
+<ul>
+<li>IP addresses</li>
+<li>Request and computation timestamps</li>
+<li>Numbers of processed molecules</li>
+<li>Usage limits and cooldown periods</li>
+<li>Active computation identifiers</li>
+<li>Failure information and diagnostic error messages</li>
+</ul>
+<p>These records support computational resource management, service availability, technical maintenance, and abuse prevention.</p>
+<p>Standard technical access and operational records are subject to the retention provisions described in Section 9.</p>
+<p>These server-side computational activities are specific to QFOLD and do not alter the local file processing architecture of Toolardo&#39;s browser-based tools.</p>
 <h3>2.6. Browser-Based Artificial Intelligence</h3>
 <p>Certain Toolardo AI tools use the built-in, on-device artificial intelligence capabilities provided by Google Chrome, as well as browser-based technologies such as WebGPU and locally executed AI models.</p>
 <p>According to Google&#39;s official documentation, Chrome&#39;s built-in on-device AI models perform inference locally without transmitting model inputs to Google or other third parties.</p>
 <p>An internet connection may be required to download, initialize, or update the models and software resources necessary for these features.</p>
 <p>Toolardo&#39;s implementation of these on-device AI tools does not transmit user prompts, documents, or other AI inputs to Google&#39;s remote AI services.</p>
 <p>Google Chrome is independently developed, maintained, and operated by Google. Any telemetry, synchronization, diagnostic reporting, or other data processing independently performed by the browser itself falls outside Toolardo&#39;s direct control and is governed by Google&#39;s own privacy policies and practices.</p>
-<p>Google is responsible for the privacy practices and independent data processing activities of its browser and built-in services. Toolardo remains responsible for its own implementation, integrations, and data processing activities.</p>
+<p>Google is responsible for its own privacy practices and independent data processing activities associated with its browser and built-in services. Toolardo remains responsible for its own implementation, integrations, and data processing activities.</p>
 <p>The same distinction applies to other browsers, operating systems, browser extensions, and independently operated software installed on the user&#39;s device.</p>
 <p>Relevant documentation:</p>
 <ul>
@@ -83,25 +101,36 @@
 </ul>
 <h3>2.7. Verifying Local Processing</h3>
 <p>Users may independently examine the network activity of Toolardo tools using their browser&#39;s developer tools.</p>
-<p>Many locally operating tools can also continue processing files after the internet connection has been disconnected, provided that all required software libraries, models, and processing engines have already been loaded.</p>
-<p>For an offline processing test, users should disconnect their internet connection before selecting the test file.</p>
+<p>Many locally operating tools can continue processing files after the internet connection has been disconnected, provided that all required software libraries, models, and processing engines have already been loaded.</p>
+<p>Users wishing to test local processing may follow these steps:</p>
+<ol>
+<li>Open the relevant Toolardo tool and allow its required processing resources to load.</li>
+<li>Disconnect the internet connection before selecting a test file.</li>
+<li>Select a synthetic or non-sensitive test file.</li>
+<li>Perform the intended operation and download the result.</li>
+<li>Close the tool and clear its stored site data while still offline, or conduct the test in a private browsing session and close the entire private browsing session before reconnecting.</li>
+<li>Restore the internet connection.</li>
+</ol>
+<p>Successful offline processing demonstrates that the tested operation can be performed without an active server connection. Users may combine offline testing with network traffic monitoring to assess potential data transmissions more comprehensively, including possible deferred network communication.</p>
 <p>Some locally operating tools may require additional resource downloads during initialization or first use. An inability to operate offline before these resources have been loaded does not, by itself, indicate that user files are uploaded to a remote server.</p>
 <p>Network-dependent tools described in this Privacy Policy may require an active internet connection to perform their intended functions.</p>
 <h3>2.8. Additional Network-Dependent Features</h3>
-<p>Given the breadth and ongoing development of the Toolardo platform, the tools and services specifically identified in this Privacy Policy are illustrative and do not constitute an exhaustive list of all network-dependent features.</p>
+<p>Toolardo&#39;s tools serve different purposes and may have different network requirements.</p>
+<p>Given the breadth and ongoing development of the platform, the specific examples described in this Privacy Policy are intended to explain the principal categories of network-dependent operations.</p>
 <p>Other existing or newly introduced tools may require communication with Toolardo servers or external services to retrieve information, verify user-provided inputs, access public databases, establish connections, or perform other operations that inherently require network access.</p>
 <p>In such cases, information necessary to perform the requested operation may be transmitted to the relevant service or infrastructure provider.</p>
 <p>Toolardo follows a data minimization approach and aims to limit such transmissions to information reasonably necessary for the requested functionality.</p>
 <p>Where a tool requires remote processing of user-provided files or other potentially sensitive content, this will be disclosed before the relevant transmission takes place.</p>
-<p>The existence of additional network-dependent features does not alter Toolardo&#39;s commitment to local processing for tools explicitly identified as operating locally within the user&#39;s browser.</p>
-<p>Users who have questions regarding the data processing behavior of a particular tool may contact us through the official contact channel specified in Section 12 of this Privacy Policy.</p>
+<p>The existence or introduction of additional network-dependent features does not alter Toolardo&#39;s local processing commitments for tools explicitly identified as operating locally within the user&#39;s browser.</p>
+<p>Users who have questions regarding the data processing behavior of a particular tool may contact us through the official contact channel specified in Section 12.</p>
 <h2>3. User Accounts and Personal Information</h2>
 <p>Registration, user accounts, and authentication are not required to access Toolardo&#39;s publicly available tools.</p>
 <p>During standard use, users are not required to provide their names, telephone numbers, postal addresses, or payment information.</p>
 <p>Information voluntarily provided through support requests, feedback, or other communication channels may be processed for the purpose of evaluating and responding to the relevant request.</p>
+<p>Associated scientific platforms and specialized services may have separate registration, authentication, computational resource management, or access requirements, as described in their respective service notices.</p>
 <h2>4. Server Logs and Technical Information</h2>
 <p>Like other internet-based services, Toolardo generates standard technical access records as part of its normal operation.</p>
-<p>Information recorded by the hosting infrastructure and Apache web server may include:</p>
+<p>Information automatically recorded by the hosting infrastructure and Apache web server may include:</p>
 <ul>
 <li>IP addresses</li>
 <li>Access dates and timestamps</li>
@@ -118,63 +147,80 @@
 <li>Detecting abuse and unusual traffic patterns</li>
 <li>Identifying and resolving technical issues</li>
 <li>Evaluating service performance</li>
-<li>Generating visitor and usage statistics</li>
+<li>Generating general visitor and usage statistics</li>
 <li>Complying with applicable legal obligations</li>
 </ul>
 <p>The existence of standard server access logs does not imply that files processed by locally operating tools are transmitted to Toolardo servers.</p>
-<h2>5. Analytics and Usage Statistics</h2>
-<p>Toolardo uses technical usage statistics to improve service quality and understand how users interact with the platform.</p>
-<p>These activities may involve Apache access logs, AWStats provided through the hosting infrastructure, and Toolardo&#39;s own analytics systems.</p>
-<p>Depending on the analytics functionality in operation, collected information may include:</p>
-<ul>
-<li>Page views and visited URLs</li>
-<li>Traffic sources and referring websites</li>
-<li>Tool usage frequency</li>
-<li>Visit duration</li>
-<li>Session identifiers</li>
-<li>General user interactions and button clicks</li>
-<li>Browser and device information</li>
-<li>Screen dimensions</li>
-<li>Language and time zone settings</li>
-<li>Search terms entered into Toolardo&#39;s internal tool search interface</li>
-<li>Campaign and referral parameters</li>
-</ul>
-<p>Toolardo&#39;s own analytics infrastructure may operate through BioChemoInfo servers as part of the same software and research ecosystem.</p>
-<p>The purpose of these analytics activities is to understand platform usage patterns, improve tool accessibility, evaluate service performance, and identify technical problems, rather than to examine users&#39; personal files or document contents.</p>
-<p>The analytics system is not intended to collect the contents of documents, images, databases, or other files processed by locally operating tools.</p>
+<h3>4.1. Legal Basis for Processing</h3>
+<p>Where applicable, personal data processing is based on the provision of services requested by users, the performance of applicable service arrangements, legitimate interests in maintaining service security and operational reliability, the protection of rights, or compliance with legal obligations.</p>
+<p>Information submitted through contact and support channels is processed as necessary to evaluate and respond to the user&#39;s request.</p>
+<p>Legitimate interests are subject to applicable safeguards and consideration of users&#39; privacy rights.</p>
+<p>Where applicable legislation requires consent for a particular processing activity, the relevant consent requirements apply.</p>
+<h2>5. Visitor Statistics and Analytics</h2>
+<p>Toolardo does not currently operate a dedicated visitor tracking or behavioral analytics system.</p>
+<p>Toolardo does not use advertising tracking cookies, analytics-specific session identifiers, or dedicated tracking scripts to record individual user interactions, button clicks, visit duration, or internal tool search queries.</p>
+<p>Standard Apache server access logs and hosting-provided statistical tools, such as AWStats, may be used to evaluate general website traffic, technical performance, and service security.</p>
+<p>These statistics are derived from ordinary server access records rather than dedicated behavioral tracking scripts.</p>
+<p>The absence of dedicated behavioral analytics does not prevent the hosting infrastructure from generating standard technical access records as described in Section 4.</p>
+<p>If additional analytics technologies are introduced in the future, this Privacy Policy will be updated to reflect the relevant data processing activities.</p>
 <h2>6. Cookies and Local Browser Storage</h2>
-<p>Toolardo&#39;s core architecture does not require personal accounts or advertising-related tracking cookies.</p>
-<p>Certain tools and platform features may use browser-provided storage technologies, including Local Storage, Session Storage, IndexedDB, and similar mechanisms, to retain user preferences, interface settings, working data, downloaded processing resources, or session-related information.</p>
+<p>Toolardo does not currently use advertising or behavioral analytics tracking cookies.</p>
+<p>Certain tools and platform features may use browser-provided storage technologies, including Local Storage, Session Storage, IndexedDB, browser caches, and similar mechanisms, to retain:</p>
+<ul>
+<li>User preferences and interface settings</li>
+<li>Locally stored working data</li>
+<li>Downloaded software libraries and processing resources</li>
+<li>Locally executed AI models</li>
+<li>Temporary application and session-related information</li>
+</ul>
+<p>These technologies support tool functionality and do not, by themselves, constitute the transmission of locally stored information to Toolardo servers.</p>
 <p>Users can manage or delete locally stored data through their browser settings.</p>
 <p>Deleting locally stored data may result in the loss of saved working information, downloaded resources, and user preferences associated with certain tools.</p>
 <p>Browser-level synchronization or other storage-related functionality independently provided by a user&#39;s browser or operating system is governed by the policies and settings of the relevant software provider.</p>
 <h2>7. Hosting Services and Third-Party Infrastructure</h2>
-<p>Toolardo uses Namecheap for web hosting and related infrastructure services.</p>
-<p>The hosting provider may process certain technical access records as part of the operation, maintenance, and security of its infrastructure.</p>
+<p>Toolardo and its associated BioChemoInfo services use Namecheap for web hosting and RackNerd for certain server-side scientific and computational services.</p>
+<p>These infrastructure providers may process technical connection information and server access records as necessary for the operation, maintenance, and security of their respective services.</p>
 <p>Certain Toolardo documentation, software resources, policy documents, and other publicly available materials may also be hosted on GitHub or GitHub Pages.</p>
 <p>GitHub may independently process technical connection information, including IP addresses, when users access GitHub-hosted resources.</p>
 <p>Toolardo may also use external software libraries, content delivery networks, scientific data providers, financial data providers, browser technologies, and other technical services necessary for particular features.</p>
+<p>Externally hosted software resources may be provided through software distribution and content delivery services, including jsDelivr, unpkg, cdnjs, and esm.sh.</p>
 <p>When externally hosted resources are requested, their providers may receive ordinary connection information, including IP addresses, browser information, request timestamps, and information associated with the requested resource.</p>
 <p>Loading an external software resource does not, by itself, mean that user-selected files or locally processed data are transmitted to the resource provider.</p>
-<p>Data processing performed independently by these service providers within their respective infrastructures is subject to their own privacy policies and terms of service.</p>
+<p>The use of remote computational infrastructure for specific scientific or network-dependent services does not imply that files processed by Toolardo&#39;s locally operating tools are transmitted to those servers.</p>
+<p>Data processing performed independently by external service providers within their respective infrastructures is subject to their own privacy policies and terms of service.</p>
 <p>Relevant policies and documentation:</p>
 <ul>
 <li><a href="https://www.namecheap.com/legal/general/privacy-policy/">Namecheap Privacy Policy</a></li>
 <li><a href="https://www.namecheap.com/support/knowledgebase/article.aspx/10501/12/does-namecheap-collect-visitor-information-on-my-hosted-website/">Namecheap — Server Logs and Visitor Statistics</a></li>
+<li><a href="https://www.racknerd.com/">RackNerd — Official Website</a></li>
 <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a></li>
 <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages Documentation</a></li>
 </ul>
-<h2>8. Disclosure of Personal Data</h2>
+<h2>8. Disclosure of Personal Data and International Infrastructure</h2>
 <p>Toolardo&#39;s business model is not based on collecting or commercially exploiting users&#39; personal files or document contents.</p>
 <p>Toolardo does not sell personal information or the contents of files processed through its locally operating tools.</p>
 <p>Technical information may be shared with infrastructure providers where necessary to operate the service, maintain security, perform network-dependent operations requested by users, or comply with legally enforceable obligations.</p>
-<p>Information required for specific online services may be transmitted to relevant external providers as described in Section 2 of this Privacy Policy.</p>
-<p>Due to the nature of hosting and other technical services, certain information may be processed using infrastructure located outside the user&#39;s country of residence, subject to applicable legal requirements.</p>
+<p>Information required for specific online services may be transmitted to relevant external providers as described in Section 2.</p>
+<p>Toolardo and its associated services use internationally operated hosting, computational, software distribution, and network infrastructure.</p>
+<p>Consequently, technical connection information and data necessary for disclosed server-side operations may be processed in countries other than the user&#39;s country of residence.</p>
+<p>This does not include file contents processed exclusively on the user&#39;s device by locally operating Toolardo tools.</p>
+<p>International data processing and transfers are subject to applicable legal requirements.</p>
+<p>Further information regarding relevant infrastructure providers and data processing arrangements may be requested through the contact channel specified in Section 12.</p>
 <h2>9. Data Retention</h2>
-<p>Technical access records may be retained for service security, operational requirements, statistical evaluation, and applicable legal obligations.</p>
-<p>Information associated with support requests or network-dependent services may be retained where necessary for the relevant operational purpose, applicable legal obligations, or the protection of rights.</p>
-<p>Retention periods and conditions may vary depending on the nature of the information, the purpose of processing, hosting infrastructure policies, and applicable legal requirements.</p>
-<p>When the applicable grounds for retaining personal data cease to exist, such data is deleted, destroyed, or anonymized as appropriate.</p>
+<p>Standard technical access records and operational records are not subject to a uniform, fixed retention period or a universal automatic deletion schedule.</p>
+<p>Retention periods may vary depending on:</p>
+<ul>
+<li>Operational and technical requirements</li>
+<li>Service security and abuse prevention</li>
+<li>Technical investigations and troubleshooting</li>
+<li>Statistical evaluation requirements</li>
+<li>The protection of legal rights</li>
+<li>Applicable legal obligations</li>
+<li>The configuration and operational policies of the relevant infrastructure</li>
+</ul>
+<p>Records may be manually reviewed, deleted, destroyed, or anonymized when they are no longer necessary for their applicable processing purposes, subject to applicable legal requirements.</p>
+<p>Information associated with support requests or network-dependent services may be retained where necessary for the relevant operational purpose, the protection of rights, or applicable legal obligations.</p>
+<p>Temporary computational result files associated with QFOLD are handled separately and are subject to the application-level cleanup mechanism described in Section 2.5.</p>
 <p>Data generated through locally operating tools and stored exclusively on the user&#39;s device remains under the user&#39;s control.</p>
 <h2>10. BioChemoInfo and Associated Platforms</h2>
 <p>Toolardo and BioChemoInfo are part of the same software and research ecosystem, developed, managed, and operated by the same operator and data controller under different domain names.</p>
@@ -182,7 +228,7 @@
 <ul>
 <li><strong><a href="https://biochemoinfo.com/">BioChemoInfo</a>:</strong> When accessing the BioChemoInfo platform, its own privacy policy applies.</li>
 <li><strong><a href="https://rapidmetalff-ai.biochemoinfo.com/">RapidMetalFF-AI</a>:</strong> In addition to BioChemoInfo&#39;s general privacy policy, service-specific privacy and data processing conditions apply. These conditions are presented within the relevant tool interface before molecular structure files are submitted.</li>
-<li><strong><a href="https://qfold.biochemoinfo.com/">QFOLD</a>:</strong> Molecular library services and associated server-side operations are subject to the applicable privacy provisions of the BioChemoInfo ecosystem and the service-specific information presented to users.</li>
+<li><strong><a href="https://qfold.biochemoinfo.com/">QFOLD</a>:</strong> Server-side molecular screening, computational operations, and associated operational records are described in Section 2.5 and are subject to the applicable privacy provisions of the BioChemoInfo ecosystem.</li>
 </ul>
 <p>The common operation of these platforms does not imply that all user data is automatically shared between them.</p>
 <h2>11. Data Security</h2>
